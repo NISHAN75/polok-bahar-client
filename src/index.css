@@ -1,0 +1,9 @@
+@import "tailwindcss";
+@theme {
+  --color-gold: #C9A227; --color-gold-ink: #7A6114; --color-side: #171717;
+  --color-page: #F8F7F4; --color-ink: #202020;
+  --font-sans: Inter, "Hind Siliguri", system-ui, sans-serif;
+}
+body { @apply bg-page text-ink font-sans antialiased; }
+:lang(bn) { line-height: 1.65; }
+:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; }
