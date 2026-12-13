@@ -22,12 +22,12 @@ export default function Dashboard() {
   return (
     <PageContainer>
       <PageHeader title={t('dashboard')} subtitle={t('sample')} />
-      <section className="rounded-xl bg-side p-5 text-white">
-        <h2 className="font-semibold text-gold">{t('goldRate')} <span className="text-sm font-normal text-stone-400">({t('perBhori')})</span></h2>
+      <section className="rounded-xl bg-sidebar p-5 text-on-dark">
+        <h2 className="font-semibold text-accent">{t('goldRate')} <span className="text-sm font-normal text-on-dark-muted">({t('perBhori')})</span></h2>
         <dl className="mt-3 grid grid-cols-2 gap-4 md:grid-cols-4">
           {rates.map(([karat, value]) => (
-            <div key={karat} className="border-l-2 border-gold pl-3">
-              <dt className="text-sm text-stone-300">{karat === 'traditional' ? t(karat) : karat}</dt>
+            <div key={karat} className="border-l-2 border-accent pl-3">
+              <dt className="text-sm text-on-dark-muted">{karat === 'traditional' ? t(karat) : karat}</dt>
               <dd className="text-xl font-bold sm:text-2xl">{n(value)}</dd>
             </div>
           ))}
@@ -35,12 +35,12 @@ export default function Dashboard() {
       </section>
       <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
         {stats.map(([key, value]) => (
-          <Card key={key}><p className="text-sm text-stone-600">{t(key)}</p><p className="mt-1 text-2xl font-bold">{n(value)}</p></Card>
+          <Card key={key}><p className="text-sm text-muted">{t(key)}</p><p className="mt-1 text-2xl font-bold">{n(value)}</p></Card>
         ))}
       </div>
       <div className="grid gap-4 lg:grid-cols-2">
         {['salesChart', 'stockChart'].map((key) => (
-          <Card key={key} title={t(key)}><div className="rounded-lg border border-dashed border-stone-300"><EmptyState icon={ChartColumn} title={t('chartSoon')} /></div></Card>
+          <Card key={key} title={t(key)}><div className="rounded-lg border border-dashed border-line-strong"><EmptyState icon={ChartColumn} title={t('chartSoon')} /></div></Card>
         ))}
       </div>
       <Card title={t('recent')}><Table columns={columns} rows={rows} /></Card>

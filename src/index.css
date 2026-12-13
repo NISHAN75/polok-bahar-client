@@ -1,9 +1,33 @@
 @import "tailwindcss";
-@theme {
-  --color-gold: #C9A227; --color-gold-ink: #7A6114; --color-side: #171717;
-  --color-page: #F8F7F4; --color-ink: #202020;
+
+/* ===== Brand colors: change them ONLY here ===== */
+@theme static {
+  --color-primary: #8b6220;      /* buttons, active menu */
+  --color-primary-dark: #73511a; /* links, hover */
+  --color-accent: #d9b366;       /* gold on dark areas */
+
+  --color-ink: #1c1710;          /* main text */
+  --color-muted: #6b6558;        /* secondary text */
+  --color-on-primary: #fffdf7;   /* text on primary */
+  --color-on-dark: #fffdf7;      /* text on dark */
+  --color-on-dark-muted: #d9ccab;
+
+  --color-background: #fdf8ec;   /* page */
+  --color-card: #fffdf7;         /* card, navbar, input */
+  --color-tint: #f4ead2;         /* light hover */
+  --color-line: #ebe2cc;         /* borders */
+  --color-line-strong: #d9ccab;  /* input borders */
+
+  --color-sidebar: #1c1710;      /* sidebar, login, gold rate board */
+
+  --color-danger: #b91c1c;
+  --color-danger-tint: #fef2f2;
+  --color-danger-line: #fecaca;
+
   --font-sans: Inter, "Hind Siliguri", system-ui, sans-serif;
 }
-body { @apply bg-page text-ink font-sans antialiased; }
+
+body { @apply bg-background text-ink font-sans antialiased; }
 :lang(bn) { line-height: 1.65; }
-:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+button:not(:disabled), [role="button"] { cursor: pointer; }

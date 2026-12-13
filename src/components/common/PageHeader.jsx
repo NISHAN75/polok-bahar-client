@@ -3,7 +3,7 @@ export default function PageHeader({ title, subtitle, actions }) {
     <header className="flex flex-wrap items-end justify-between gap-3">
       <div>
         <h1 className="text-2xl font-bold">{title}</h1>
-        {subtitle && <p className="text-sm text-stone-600">{subtitle}</p>}
+        {subtitle && <p className="text-sm text-muted">{subtitle}</p>}
       </div>
       {actions}
     </header>

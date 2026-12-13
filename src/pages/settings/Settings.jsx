@@ -16,7 +16,7 @@ export default function Settings() {
       <Card title={t('apiTest')}>
         {isFetching ? <Loading /> : (
           <div role="status" className="mb-3 text-sm">
-            {isError ? <p className="text-red-700">{t('apiDown')}</p> : (
+            {isError ? <p className="text-danger">{t('apiDown')}</p> : (
               <>
                 <p>{t('apiUp')}</p>
                 <p>{t(data?.database === 'connected' ? 'dbUp' : 'dbDown')}</p>
