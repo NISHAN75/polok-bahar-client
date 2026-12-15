@@ -1,30 +1,35 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
-import { useForm, useWatch } from 'react-hook-form';
+import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import Button from '../../components/ui/Button.jsx';
 import Input from '../../components/ui/Input.jsx';
 import { useLanguage } from '../../hooks/useLanguage.js';
 import { listCategories } from '../../services/category.service.js';
-import { formatNumber } from '../../utils/format.js';
+import ItemRows from './ItemRows.jsx';
 import ProductImages from './ProductImages.jsx';
+import { blankItem, itemList, noDuplicateBarcodes, toApiItems } from './itemSchema.js';
 
-const num = (places, min) => z.string().trim().regex(new RegExp(`^\\d+(\\.\\d{1,${places}})?$`), 'pBadNumber')
-  .transform(Number).pipe(z.number().min(min, 'pBadNumber').max(places === 3 ? 100000 : 100000000, 'pBadNumber'));
+const money = z.string().trim().regex(/^\d+(\.\d{1,2})?$/, 'pBadNumber')
+  .transform(Number).pipe(z.number().min(0, 'pBadNumber').max(100000000, 'pBadNumber'));
 const long = z.string().max(1000, 'tooLong');
-const schema = z.object({
+
+// Product details only. Weights belong to the pieces (items), not to the product.
+const base = z.object({
   nameBn: z.string().trim().max(120, 'tooLong').regex(/[\u0980-\u09FF]/, 'needBn'),
   nameEn: z.string().trim().max(120, 'tooLong').regex(/[a-z]/i, 'needEn'),
   sku: z.string().trim().regex(/^[A-Za-z0-9_-]{2,40}$/, 'pBadSku'),
-  barcode: z.string().trim().refine((v) => v === '' || /^[A-Za-z0-9-]{4,40}$/.test(v), 'pBadBarcode'),
   category: z.string().min(1, 'pPickCategory'),
   purity: z.enum(['24K', '22K', '21K', '18K']),
-  grossWeight: num(3, 0.001), stoneWeight: num(3, 0), makingCharge: num(2, 0), otherCharges: num(2, 0),
+  makingCharge: money, otherCharges: money,
   descriptionBn: long, descriptionEn: long, isActive: z.boolean(),
-}).refine((v) => Math.round(v.stoneWeight * 1000) <= Math.round(v.grossWeight * 1000), { path: ['stoneWeight'], message: 'pStoneBig' });
+});
+// When adding a new product, at least one piece is required.
+const createSchema = base.extend({ items: itemList })
+  .refine((v) => noDuplicateBarcodes(v.items), { path: ['items'], message: 'iDupBarcode' });
 
-const blank = { nameBn: '', nameEn: '', sku: '', barcode: '', category: '', purity: '22K', grossWeight: '', stoneWeight: '0', makingCharge: '0', otherCharges: '0', descriptionBn: '', descriptionEn: '', isActive: true };
+const blank = { nameBn: '', nameEn: '', sku: '', category: '', purity: '22K', makingCharge: '0', otherCharges: '0', descriptionBn: '', descriptionEn: '', isActive: true };
 
 export default function ProductForm({ product, pending, error, onSave, onCancel }) {
   const { t, language } = useLanguage();
@@ -32,24 +37,22 @@ export default function ProductForm({ product, pending, error, onSave, onCancel 
   const categories = useQuery({ queryKey: ['categories', 'options'], queryFn: () => listCategories({ status: 'active', limit: 50 }) });
   const defaults = product
     ? { ...blank, ...Object.fromEntries(Object.keys(blank).map((key) => [key, product[key] ?? blank[key]])),
-      category: product.category._id, grossWeight: String(product.grossWeight), stoneWeight: String(product.stoneWeight),
-      makingCharge: String(product.makingCharge), otherCharges: String(product.otherCharges), barcode: product.barcode ?? '' }
-    : blank;
-  const { register, handleSubmit, control, formState: { errors } } = useForm({ resolver: zodResolver(schema), defaultValues: defaults });
+      category: product.category._id, makingCharge: String(product.makingCharge), otherCharges: String(product.otherCharges) }
+    : { ...blank, items: [{ ...blankItem }] };
+  const { register, handleSubmit, control, formState: { errors } } = useForm({ resolver: zodResolver(product ? base : createSchema), defaultValues: defaults });
   const field = (name, label = name) => ({ ...register(name), label: t(label), error: errors[name] && t(errors[name].message) });
-  const [gross, stone] = useWatch({ control, name: ['grossWeight', 'stoneWeight'] }).map(Number);
-  const net = gross > 0 && stone >= 0 && stone <= gross ? (Math.round(gross * 1000) - Math.round(stone * 1000)) / 1000 : null;
   const options = [...(categories.data?.data ?? [])];
   if (product && !options.some((c) => c._id === product.category._id)) options.push(product.category);
   const box = 'mt-1 w-full rounded-lg border border-line-strong bg-card px-3 py-2 font-normal';
 
+  const submit = ({ items, ...values }) => onSave({ id: product?._id, values, items: items ? toApiItems(items) : [], ...pictures });
+
   return (
-    <form noValidate onSubmit={handleSubmit((values) => onSave({ id: product?._id, values: { ...values, barcode: values.barcode }, ...pictures }))} className="space-y-4">
+    <form noValidate onSubmit={handleSubmit(submit)} className="space-y-4">
       <div className="grid gap-3 md:grid-cols-2">
         <Input {...field('nameBn', 'pNameBn')} />
         <Input {...field('nameEn', 'pNameEn')} />
         <Input {...field('sku', 'pSku')} autoCapitalize="characters" />
-        <Input {...field('barcode', 'pBarcode')} />
         <label className="block text-sm font-medium">{t('pCategory')}
           <select {...register('category')} className={box}>
             <option value="">-</option>
@@ -60,12 +63,15 @@ export default function ProductForm({ product, pending, error, onSave, onCancel 
         <label className="block text-sm font-medium">{t('purity')}
           <select {...register('purity')} className={box}>{['24K', '22K', '21K', '18K'].map((p) => <option key={p}>{p}</option>)}</select>
         </label>
-        <Input inputMode="decimal" {...field('grossWeight', 'pGross')} />
-        <Input inputMode="decimal" {...field('stoneWeight', 'pStone')} />
+        <div className="hidden md:block" />
         <Input inputMode="decimal" {...field('makingCharge', 'pMaking')} />
         <Input inputMode="decimal" {...field('otherCharges', 'pOther')} />
       </div>
-      {net !== null && <p className="text-sm text-muted">{t('pNet')}: {formatNumber(net, language)}</p>}
+
+      {product
+        ? <p className="rounded-lg bg-tint p-3 text-sm text-muted">{t('iEditNote')}</p>
+        : <ItemRows control={control} register={register} errors={errors} />}
+
       {['descriptionBn', 'descriptionEn'].map((name) => (
         <label key={name} className="block text-sm font-medium">{t(name)}
           <textarea rows={2} maxLength={1000} className={box} {...register(name)} />

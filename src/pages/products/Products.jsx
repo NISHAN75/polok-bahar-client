@@ -15,7 +15,6 @@ import { useLanguage } from '../../hooks/useLanguage.js';
 import { listCategories } from '../../services/category.service.js';
 import { deleteProduct, listProducts, setProductStatus } from '../../services/product.service.js';
 import { formatNumber } from '../../utils/format.js';
-import ProductPrice from './ProductPrice.jsx';
 
 const actions = { status: setProductStatus, remove: deleteProduct };
 const control = 'rounded-lg border border-line-strong bg-card px-3 py-2 text-sm';
@@ -55,15 +54,14 @@ export default function Products() {
   const link = (label, onClick) => <button type="button" onClick={onClick} disabled={mutation.isPending} className="text-sm font-medium text-primary-dark underline">{t(label)}</button>;
   const pick = (bn, en) => (language === 'bn' ? bn : en);
 
-  const columns = ['image', 'pName', 'pSku', 'purity', 'pNet', 'pPrice', 'status', 'actions'].map((key) => ({ key, label: t(key) }));
+  const columns = ['image', 'pName', 'pSku', 'purity', 'pMaking', 'status', 'actions'].map((key) => ({ key, label: t(key) }));
   const rows = (query.data?.data ?? []).map((p) => ({
     id: p._id,
     image: p.images[0] ? <img src={p.images[0].url} alt="" referrerPolicy="no-referrer" className="h-10 w-10 rounded object-cover" /> : <ImageOff className="text-muted" aria-hidden="true" />,
     pName: <span>{pick(p.nameBn, p.nameEn)}<span className="block text-xs text-muted">{pick(p.category?.nameBn, p.category?.nameEn)}</span></span>,
     pSku: p.sku,
     purity: p.purity,
-    pNet: formatNumber(p.netGoldWeight, language),
-    pPrice: <ProductPrice product={p} />,
+    pMaking: formatNumber(p.makingCharge, language),
     status: <span className={`rounded-full px-2 py-1 text-xs ${p.isActive ? 'bg-tint' : 'border border-line text-muted'}`}>{t(p.isActive ? 'active' : 'inactive')}</span>,
     actions: (
       <div className="flex gap-3">

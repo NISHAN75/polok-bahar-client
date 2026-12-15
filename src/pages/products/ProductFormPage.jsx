@@ -26,9 +26,11 @@ export default function ProductFormPage() {
   const mutation = useMutation({
     mutationFn: saveProduct,
     onSuccess: (productId) => done(productId, 'saved'),
-    onError: (failure) => { if (failure.imageFailed) done(failure.productId, 'imageError'); },
+    // The product is saved, but its pieces or pictures were not.
+    onError: (failure) => { if (failure.itemsFailed || failure.imageFailed) done(failure.productId, failure.itemsFailed ? 'itemsError' : 'imageError'); },
   });
-  const error = mutation.error && !mutation.error.imageFailed && (mutation.error.response?.status === 409 ? 'pDuplicate' : 'failed');
+  const partial = mutation.error?.itemsFailed || mutation.error?.imageFailed;
+  const error = mutation.error && !partial && (mutation.error.response?.status === 409 ? 'pDuplicate' : 'failed');
 
   if (!user.permissions.includes(id ? 'products:update' : 'products:create')) return <EmptyState icon={ShieldAlert} title={t('noAccess')} />;
   return (
