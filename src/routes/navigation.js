@@ -1,7 +1,6 @@
-import { LayoutDashboard, Gem, Tags, Boxes, TrendingUp, ShoppingCart, PackagePlus, Users, Truck, HandCoins, BookOpen, Wallet, ChartColumn, UserCog, Settings } from 'lucide-react';
+import { BookOpen, Boxes, ChartColumn, Gem, HandCoins, LayoutDashboard, PackagePlus, Settings, ShoppingCart, Tags, TrendingUp, Truck, UserCog, Users, Wallet } from 'lucide-react';
 
-// Categories share the products permission.
-const item = (key, path, icon) => ({ key, path, icon, module: key === 'categories' ? 'products' : key });
+const item = (key, path, icon) => ({ key, path, icon, module: key });
 export const navigation = [
   item('dashboard', '/', LayoutDashboard), item('products', '/products', Gem),
   item('categories', '/categories', Tags), item('inventory', '/inventory', Boxes),

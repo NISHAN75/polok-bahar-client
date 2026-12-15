@@ -1,5 +1,5 @@
-import { createContext, useEffect, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
+import { createContext, useEffect, useState } from 'react';
 import { refreshSession, setAccessToken, setExpiredHandler } from '../services/api.js';
 import { loginRequest, logoutRequest } from '../services/auth.service.js';
 
@@ -25,7 +25,8 @@ export function AuthProvider({ children }) {
   };
   // Clears the screen only after the server has ended the session.
   const logout = async () => { await logoutRequest(); clear(); };
+  const updateUser = (changes) => setUser((current) => ({ ...current, ...changes }));
   const can = (module) => !!user?.permissions.includes(`${module}:view`);
 
-  return <AuthContext.Provider value={{ user, loading, login, logout, can }}>{children}</AuthContext.Provider>;
+  return <AuthContext.Provider value={{ user, loading, login, logout, can, updateUser }}>{children}</AuthContext.Provider>;
 }

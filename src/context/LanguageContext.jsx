@@ -1,8 +1,14 @@
 import { createContext, useEffect, useState } from 'react';
-import en from '../locales/en/common.js';
+import bnCategories from '../locales/bn/categories.js';
 import bn from '../locales/bn/common.js';
+import bnGoldRates from '../locales/bn/goldRates.js';
+import bnProducts from '../locales/bn/products.js';
+import enCategories from '../locales/en/categories.js';
+import en from '../locales/en/common.js';
+import enGoldRates from '../locales/en/goldRates.js';
+import enProducts from '../locales/en/products.js';
 
-const dictionaries = { en, bn };
+const dictionaries = { en: { ...en, ...enCategories, ...enGoldRates, ...enProducts }, bn: { ...bn, ...bnCategories, ...bnGoldRates, ...bnProducts } };
 export const LanguageContext = createContext(null);
 
 const readSaved = () => {
@@ -15,6 +21,6 @@ export function LanguageProvider({ children }) {
     document.documentElement.lang = language;
     try { localStorage.setItem('lang', language); } catch { /* storage blocked */ }
   }, [language]);
-  const t = (key) => dictionaries[language][key] ?? en[key] ?? key;
+  const t = (key) => dictionaries[language][key] ?? dictionaries.en[key] ?? key;
   return <LanguageContext.Provider value={{ language, setLanguage, t }}>{children}</LanguageContext.Provider>;
 }
