@@ -15,6 +15,7 @@ import { useLanguage } from '../../hooks/useLanguage.js';
 import { listCategories } from '../../services/category.service.js';
 import { deleteProduct, listProducts, setProductStatus } from '../../services/product.service.js';
 import { formatNumber } from '../../utils/format.js';
+import { formatGrams } from '../../utils/weight.js';
 
 const actions = { status: setProductStatus, remove: deleteProduct };
 const control = 'rounded-lg border border-line-strong bg-card px-3 py-2 text-sm';
@@ -54,14 +55,20 @@ export default function Products() {
   const link = (label, onClick) => <button type="button" onClick={onClick} disabled={mutation.isPending} className="text-sm font-medium text-primary-dark underline">{t(label)}</button>;
   const pick = (bn, en) => (language === 'bn' ? bn : en);
 
-  const columns = ['image', 'pName', 'pSku', 'purity', 'pMaking', 'status', 'actions'].map((key) => ({ key, label: t(key) }));
-  const rows = (query.data?.data ?? []).map((p) => ({
+  const columns = ['pSerial', 'image', 'pName', 'pNetWeight', 'pSku', 'purity', 'status', 'actions'].map((key) => ({ key, label: t(key) }));
+  const rows = (query.data?.data ?? []).map((p, index) => ({
     id: p._id,
+    pSerial: formatNumber((filters.page - 1) * (query.data?.pagination.limit ?? 10) + index + 1, language),
     image: p.images[0] ? <img src={p.images[0].url} alt="" referrerPolicy="no-referrer" className="h-10 w-10 rounded object-cover" /> : <ImageOff className="text-muted" aria-hidden="true" />,
     pName: <span>{pick(p.nameBn, p.nameEn)}<span className="block text-xs text-muted">{pick(p.category?.nameBn, p.category?.nameEn)}</span></span>,
+    pNetWeight: p.pieces ? (
+      <span>
+        {formatGrams(p.net.grams, language)} {t('iGramsShort')}
+        <span className="block text-xs text-muted">{[['vori', 'u_vori'], ['ana', 'u_ana'], ['roti', 'u_roti'], ['point', 'u_point']].filter(([unit]) => p.net[unit]).map(([unit, label]) => `${formatNumber(p.net[unit], language)} ${t(label)}`).join(' ') || '-'}</span>
+      </span>
+    ) : '-',
     pSku: p.sku,
     purity: p.purity,
-    pMaking: formatNumber(p.makingCharge, language),
     status: <span className={`rounded-full px-2 py-1 text-xs ${p.isActive ? 'bg-tint' : 'border border-line text-muted'}`}>{t(p.isActive ? 'active' : 'inactive')}</span>,
     actions: (
       <div className="flex gap-3">

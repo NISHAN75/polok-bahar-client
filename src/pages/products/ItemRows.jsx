@@ -6,8 +6,6 @@ import { useLanguage } from '../../hooks/useLanguage.js';
 import { MAX_POINTS, formatGrams, gramsText, toPoints } from '../../utils/weight.js';
 import { blankItem } from './itemSchema.js';
 
-const box = 'mt-1 w-full rounded-lg border border-line-strong bg-card px-3 py-2 font-normal';
-
 // Weight entry in vori / ana / roti / point. One block per physical piece.
 export default function ItemRows({ control, register, errors }) {
   const { t, language } = useLanguage();
@@ -44,12 +42,6 @@ export default function ItemRows({ control, register, errors }) {
             {weightError && <p role="alert" className="text-sm text-danger">{t(weightError)}</p>}
             {points > 0 && points <= MAX_POINTS && <p className="text-sm text-muted">{t('iGrams')}: <strong>{formatGrams(gramsText(points), language)} g</strong></p>}
             <div className="grid gap-2 sm:grid-cols-2">
-              <label className="block text-sm font-medium">{t('purity')}
-                <select className={box} {...register(`items.${i}.purity`)}>
-                  <option value="">{t('iSamePurity')}</option>
-                  {['24K', '22K', '21K', '18K'].map((p) => <option key={p}>{p}</option>)}
-                </select>
-              </label>
               <Input label={t('pBarcode')} error={e?.barcode && t(e.barcode.message)} {...register(`items.${i}.barcode`)} />
             </div>
           </div>

@@ -1,4 +1,5 @@
 export default {
+  pSerial: 'Serial', pNetWeight: 'Net Weight',
   pTitle: 'Products', pAdd: 'Add Product', pEdit: 'Edit Product', pEmpty: 'No products found', pLoadError: 'Could not load products',
   pSearch: 'Search name or SKU', pRemoved: 'Product deleted', pConfirmRemove: 'Delete this product permanently?',
   pConfirmDeactivate: 'Deactivate this product?', pNameBn: 'Product name (Bengali)', pNameEn: 'Product name (English)', pName: 'Name',
@@ -11,11 +12,11 @@ export default {
   pMax: 'A product can have at most 5 images', pImages: 'Images', pPricing: 'Pricing', pWeights: 'Weights and charges',
   pUpdated: 'Updated', pNotFound: 'Product not found', pAddImages: 'Add images (JPG, PNG or WebP, max 5 MB each)',
   iTitle: 'Pieces (items)', iHelp: 'Each piece of jewellery has its own weight. Enter the net gold weight in vori, ana, roti and point.',
-  iUnits: '1 vori = 16 ana = 96 roti = 960 point = 11.664 g', iPiece: 'Piece', u_vori: 'Vori', u_ana: 'Ana', u_roti: 'Roti', u_point: 'Point',
-  iSamePurity: 'Same as product', iAddPiece: 'Add another piece', iCopy: 'Copy this piece', iRemove: 'Remove this piece',
+  iUnits: '1 vori = 16 ana = 96 roti = 960 point = 11.664 g', iPiece: 'Piece', u_vori: 'Vori', u_ana: 'Ana', u_roti: 'Roti', u_point: 'Point', iAddPiece: 'Add another piece', iCopy: 'Copy this piece', iRemove: 'Remove this piece',
   iNeedWeight: 'Enter a weight greater than zero', iNeedPiece: 'Add at least one piece', iTooMany: 'At most 50 pieces at a time',
   iDupBarcode: 'Two pieces have the same barcode', iDupServer: 'A barcode is already used. Check the barcodes and try again.',
   iGrams: 'Weight in grams', iGramsShort: 'Grams', iSerial: '#', iEmpty: 'No pieces yet', iAddMore: 'Add pieces', iSaved: 'Pieces added',
   iEditNote: 'Pieces and their weights are managed on the product page.', itemsError: 'The product is saved, but its pieces were not. Add them below.',
+  iEditPiece: 'Edit piece', iConfirmRemove: 'Delete this piece permanently?', iUpdated: 'Piece updated', iRemoved: 'Piece deleted',
   st_in_stock: 'In stock', st_sold: 'Sold', st_reserved: 'Reserved', st_damaged: 'Damaged', st_lost: 'Lost',
 };

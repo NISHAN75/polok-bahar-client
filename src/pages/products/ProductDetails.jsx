@@ -16,6 +16,7 @@ import { getProduct } from '../../services/product.service.js';
 import { formatNumber } from '../../utils/format.js';
 import { formatGrams } from '../../utils/weight.js';
 import AddItems from './AddItems.jsx';
+import ItemActions from './ItemActions.jsx';
 import ProductPrice from './ProductPrice.jsx';
 
 export default function ProductDetails() {
@@ -42,12 +43,13 @@ export default function ProductDetails() {
     ['pMaking', n(p.makingCharge)], ['pOther', n(p.otherCharges)],
     ['status', t(p.isActive ? 'active' : 'inactive')], ['created', date(p.createdAt)], ['pUpdated', date(p.updatedAt)],
   ];
-  const columns = ['iSerial', 'purity', 'u_vori', 'u_ana', 'u_roti', 'u_point', 'iGramsShort', 'pBarcode', 'status', 'pPrice'].map((key) => ({ key, label: t(key) }));
+  const columns = ['iSerial', 'purity', 'u_vori', 'u_ana', 'u_roti', 'u_point', 'iGramsShort', 'pBarcode', 'status', 'pPrice', 'actions'].map((key) => ({ key, label: t(key) }));
   const itemRows = (items.data?.data ?? []).map((item) => ({
     id: item._id, iSerial: n(item.serial), purity: item.purity,
     u_vori: n(item.net.vori), u_ana: n(item.net.ana), u_roti: n(item.net.roti), u_point: n(item.net.point),
     iGramsShort: formatGrams(item.net.grams, language), pBarcode: item.barcode || '-', status: t(`st_${item.status}`),
     pPrice: <ProductPrice product={item} />,
+    actions: <ItemActions item={item} productId={id} onDone={setNotice} />,
   }));
 
   return (
