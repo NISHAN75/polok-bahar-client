@@ -49,7 +49,7 @@ export default function Products() {
       return queryClient.invalidateQueries({ queryKey: ['products'] });
     },
   });
-  const error = mutation.error && 'failed';
+  const error = mutation.error && (mutation.error.response?.status === 409 ? 'pInUse' : 'failed');
   const open = (next) => { mutation.reset(); setNotice(''); setDialog(next); };
   const run = (type, values) => { if (!mutation.isPending) mutation.mutate({ type, values }); };
   const link = (label, onClick) => <button type="button" onClick={onClick} disabled={mutation.isPending} className="text-sm font-medium text-primary-dark underline">{t(label)}</button>;

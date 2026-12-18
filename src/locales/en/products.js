@@ -19,4 +19,5 @@ export default {
   iEditNote: 'Pieces and their weights are managed on the product page.', itemsError: 'The product is saved, but its pieces were not. Add them below.',
   iEditPiece: 'Edit piece', iConfirmRemove: 'Delete this piece permanently?', iUpdated: 'Piece updated', iRemoved: 'Piece deleted',
   st_in_stock: 'In stock', st_sold: 'Sold', st_reserved: 'Reserved', st_damaged: 'Damaged', st_lost: 'Lost',
+  pInUse: 'This product has stock history. Deactivate it instead.',
 };

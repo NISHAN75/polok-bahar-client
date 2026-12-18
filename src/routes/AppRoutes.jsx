@@ -5,6 +5,7 @@ import NotFound from '../pages/NotFound.jsx';
 import Login from '../pages/auth/Login.jsx';
 import Dashboard from '../pages/dashboard/Dashboard.jsx';
 import GoldRates from '../pages/goldRate/GoldRates.jsx';
+import Inventory from '../pages/inventory/Inventory.jsx';
 import Categories from '../pages/products/Categories.jsx';
 import ProductDetails from '../pages/products/ProductDetails.jsx';
 import ProductFormPage from '../pages/products/ProductFormPage.jsx';
@@ -27,8 +28,9 @@ export default function AppRoutes() {
         <Route path="/products/:id" element={<ProtectedRoute module="products"><ProductDetails /></ProtectedRoute>} />
         <Route path="/products/:id/edit" element={<ProtectedRoute module="products"><ProductFormPage /></ProtectedRoute>} />
         <Route path="/profile" element={<Profile />} />
+        <Route path="/inventory" element={<ProtectedRoute module="inventory"><Inventory /></ProtectedRoute>} />
         <Route path="/settings" element={<ProtectedRoute module="settings"><Settings /></ProtectedRoute>} />
-        {navigation.slice(1).filter(({ key }) => !['settings', 'categories', 'goldRate', 'products'].includes(key)).map(({ key, path, module }) => (
+        {navigation.slice(1).filter(({ key }) => !['settings', 'categories', 'goldRate', 'products' , 'inventory'].includes(key)).map(({ key, path, module }) => (
           <Route key={key} path={path} element={<ProtectedRoute module={module}><ModulePlaceholder titleKey={key} /></ProtectedRoute>} />
         ))}
       </Route>
