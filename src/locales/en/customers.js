@@ -1,6 +1,6 @@
 export default {
   posFindCustomer: 'Find saved customer', posChange: 'Change', posNoCustomer: 'No saved customer found. Type the details below.',
-  cusHistory: 'Purchase history', cusInvoice: 'Invoice', cusDate: 'Date', cusItems: 'Items', cusTotal: 'Total', cusCompleted: 'Completed', cusByMobile: 'matched by mobile',
+  cusHistory: 'Purchase history', cusTotalSales: 'Total Sales', cusInvoice: 'Invoice', cusDate: 'Date', cusItems: 'Items', cusTotal: 'Total', cusCompleted: 'Completed', cusByMobile: 'matched by mobile',
   cusNew: 'Add customer',
   cusEdit: 'Edit customer',
   cusName: 'Customer name',

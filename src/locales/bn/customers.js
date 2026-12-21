@@ -1,6 +1,6 @@
 export default {
   posFindCustomer: 'সংরক্ষিত গ্রাহক খুঁজুন', posChange: 'পরিবর্তন', posNoCustomer: 'কোনো গ্রাহক পাওয়া যায়নি। নিচে তথ্য লিখুন।',
-  cusHistory: 'ক্রয়ের ইতিহাস', cusInvoice: 'ইনভয়েস', cusDate: 'তারিখ', cusItems: 'পণ্য সংখ্যা', cusTotal: 'মোট', cusCompleted: 'সম্পন্ন', cusByMobile: 'মোবাইল মিলিয়ে',
+  cusHistory: 'ক্রয়ের ইতিহাস', cusTotalSales: 'মোট বিক্রয়', cusInvoice: 'ইনভয়েস', cusDate: 'তারিখ', cusItems: 'পণ্য সংখ্যা', cusTotal: 'মোট', cusCompleted: 'সম্পন্ন', cusByMobile: 'মোবাইল মিলিয়ে',
   cusNew: 'গ্রাহক যোগ করুন',
   cusEdit: 'গ্রাহক সম্পাদনা',
   cusName: 'গ্রাহকের নাম',

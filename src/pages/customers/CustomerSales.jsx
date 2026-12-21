@@ -24,6 +24,7 @@ export default function CustomerSales({ customerId }) {
 
   return (
     <Card title={t('cusHistory')}>
+      {query.data && <p className="mb-3 font-semibold">{t('cusTotalSales')}: {money(query.data.totalSales, language)}</p>}
       <State query={query} empty={!rows.length}><Table columns={columns} rows={rows} /></State>
       <Pager page={page} pages={query.data?.pagination.pages} onPage={setPage} />
     </Card>
