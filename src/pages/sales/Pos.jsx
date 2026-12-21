@@ -17,6 +17,7 @@ import { createSale, getItem, posItems } from '../../services/sales.service.js';
 import { money, total } from '../../utils/money.js';
 import { control, Pager, State, Weight } from '../inventory/shared.jsx';
 import Cart, { Line } from './Cart.jsx';
+import CustomerPicker from './CustomerPicker.jsx';
 
 const schema = z.object({ walkIn: z.boolean(), name: z.string().trim().max(120), phone: z.string().trim().max(30), address: z.string().trim().max(300) })
   .superRefine((v, ctx) => {
@@ -37,8 +38,9 @@ export default function Pos() {
   const [done, setDone] = useState(null);
   const [notice, setNotice] = useState('');
   const [checking, setChecking] = useState(false);
+  const [picked, setPicked] = useState(null); // a saved customer
   const lock = useRef(false);
-  const { register, handleSubmit, watch, reset, formState: { errors } } = useForm({ resolver: zodResolver(schema), defaultValues: empty });
+  const { register, handleSubmit, watch, reset, setValue, formState: { errors } } = useForm({ resolver: zodResolver(schema), defaultValues: empty });
 
   useEffect(() => {
     const timer = setTimeout(() => setFilters((f) => (f.search === text ? f : { ...f, search: text, page: 1 })), 300);
@@ -49,6 +51,14 @@ export default function Pos() {
   const stock = useQuery({ queryKey: ['pos', filters], queryFn: () => posItems({ ...filters, limit: 12 }), placeholderData: keepPreviousData, retry: false });
   const categories = useQuery({ queryKey: ['categories', 'pos'], queryFn: () => listCategories({ status: 'active', limit: 50 }), enabled: can('categories') });
   const refresh = () => ['pos', 'inventory', 'products'].forEach((key) => queryClient.invalidateQueries({ queryKey: [key] }));
+
+  // The fields are filled only so the form check and the review dialog work; the server receives the id.
+  const pick = (customer) => {
+    setPicked(customer);
+    setValue('name', customer?.name ?? '');
+    setValue('phone', customer?.mobileKey ?? '');
+    setValue('address', customer?.address ?? '');
+  };
 
   const add = (item) => {
     if (cart.length >= 50) return setNotice('posMax');
@@ -82,7 +92,7 @@ export default function Pos() {
 
   const sale = useMutation({
     mutationFn: createSale,
-    onSuccess: (invoice) => { setDone(invoice); setReview(null); setCart([]); setNotice(''); reset(empty); refresh(); },
+    onSuccess: (invoice) => { setDone(invoice); setReview(null); setCart([]); setNotice(''); setPicked(null); reset(empty); refresh(); queryClient.invalidateQueries({ queryKey: ['customer-sales'] }); },
     onError: async (error) => {
       setNotice('');
       setReview(null);
@@ -98,7 +108,7 @@ export default function Pos() {
     if (lock.current) return;
     lock.current = true;
     const { walkIn, name, phone, address } = review;
-    sale.mutate({ itemIds: cart.map((item) => item._id), isWalkIn: walkIn, ...(!walkIn && { customer: { name, phone, address } }) });
+    sale.mutate({ itemIds: cart.map((item) => item._id), isWalkIn: walkIn, ...(!walkIn && (picked ? { customerId: picked._id } : { customer: { name, phone, address } })) });
   };
 
   const rows = stock.data?.data ?? [];
@@ -155,7 +165,14 @@ export default function Pos() {
             <Cart items={cart} onRemove={(id) => setCart((list) => list.filter((x) => x._id !== id))} />
             <form className="mt-4 space-y-3" onSubmit={handleSubmit(openReview)} noValidate>
               <label className="flex items-center gap-2 text-sm font-medium"><input type="checkbox" {...register('walkIn')} />{t('posWalkIn')}</label>
-              {!watch('walkIn') && ['name', 'phone', 'address'].map((field) => (
+              {!watch('walkIn') && picked && (
+                <div className="flex justify-between gap-2 rounded-lg border border-accent bg-tint p-2 text-sm">
+                  <span>{picked.name} · {picked.mobile}</span>
+                  <button type="button" className="underline" onClick={() => pick(null)}>{t('posChange')}</button>
+                </div>
+              )}
+              {!watch('walkIn') && !picked && can('customers') && <CustomerPicker onPick={pick} />}
+              {!watch('walkIn') && !picked && ['name', 'phone', 'address'].map((field) => (
                 <Input key={field} label={t(`pos${field[0].toUpperCase()}${field.slice(1)}`)} error={errors[field] && t(errors[field].message)} {...register(field)} />
               ))}
               <Button type="submit" className="w-full" disabled={!cart.length || checking || sale.isPending}>{t('posReview')}</Button>
