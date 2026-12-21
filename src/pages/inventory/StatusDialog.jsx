@@ -39,7 +39,7 @@ export default function StatusDialog({ item, onClose }) {
           <textarea rows={3} maxLength={300} value={note} onChange={(e) => { setNote(e.target.value); setMissing(false); }} className={`${control} mt-1 w-full`} />
         </label>
         {missing && <p role="alert" className="text-sm text-danger">{t('invNeedNote')}</p>}
-        {mutation.isError && <p role="alert" className="text-sm text-danger">{t(mutation.error.response?.status === 409 ? 'invConflict' : 'failed')}</p>}
+        {mutation.isError && <p role="alert" className="text-sm text-danger">{mutation.error.response?.data?.message ?? t('failed')}</p>}
         <div className="flex justify-end gap-2">
           <Button variant="secondary" onClick={onClose}>{t('cancel')}</Button>
           <Button disabled={mutation.isPending} onClick={save}>{t('save')}</Button>

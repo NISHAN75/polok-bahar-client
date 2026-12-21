@@ -1,4 +1,4 @@
-import { Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes } from 'react-router-dom';
 import ModulePlaceholder from '../components/common/ModulePlaceholder.jsx';
 import MainLayout from '../layouts/MainLayout.jsx';
 import NotFound from '../pages/NotFound.jsx';
@@ -10,8 +10,15 @@ import Categories from '../pages/products/Categories.jsx';
 import ProductDetails from '../pages/products/ProductDetails.jsx';
 import ProductFormPage from '../pages/products/ProductFormPage.jsx';
 import Products from '../pages/products/Products.jsx';
+import PurchaseDetails from '../pages/purchases/PurchaseDetails.jsx';
+import PurchaseForm from '../pages/purchases/PurchaseForm.jsx';
+import Purchases from '../pages/purchases/Purchases.jsx';
+import InvoiceView from '../pages/sales/InvoiceView.jsx';
+import Pos from '../pages/sales/Pos.jsx';
 import Profile from '../pages/settings/Profile.jsx';
 import Settings from '../pages/settings/Settings.jsx';
+import SupplierDetails from '../pages/suppliers/SupplierDetails.jsx';
+import Suppliers from '../pages/suppliers/Suppliers.jsx';
 import ProtectedRoute from './ProtectedRoute.jsx';
 import { navigation } from './navigation.js';
 
@@ -27,10 +34,19 @@ export default function AppRoutes() {
         <Route path="/products/new" element={<ProtectedRoute module="products"><ProductFormPage /></ProtectedRoute>} />
         <Route path="/products/:id" element={<ProtectedRoute module="products"><ProductDetails /></ProtectedRoute>} />
         <Route path="/products/:id/edit" element={<ProtectedRoute module="products"><ProductFormPage /></ProtectedRoute>} />
+        <Route path="/sales" element={<ProtectedRoute module="sales"><Navigate to="/sales/pos" replace /></ProtectedRoute>} />
+        <Route path="/sales/pos" element={<ProtectedRoute permission="sales:create"><Pos /></ProtectedRoute>} />
+        <Route path="/sales/:id" element={<ProtectedRoute module="sales"><InvoiceView /></ProtectedRoute>} />
+        <Route path="/suppliers" element={<ProtectedRoute module="suppliers"><Suppliers /></ProtectedRoute>} />
+        <Route path="/suppliers/:id" element={<ProtectedRoute module="suppliers"><SupplierDetails /></ProtectedRoute>} />
+        <Route path="/purchases" element={<ProtectedRoute module="purchases"><Purchases /></ProtectedRoute>} />
+        <Route path="/purchases/:id" element={<ProtectedRoute module="purchases"><PurchaseDetails /></ProtectedRoute>} />
+        <Route path="/purchases/new" element={<ProtectedRoute permission="purchases:manage"><PurchaseForm /></ProtectedRoute>} />
+        <Route path="/purchases/:id/edit" element={<ProtectedRoute permission="purchases:manage"><PurchaseForm /></ProtectedRoute>} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/inventory" element={<ProtectedRoute module="inventory"><Inventory /></ProtectedRoute>} />
         <Route path="/settings" element={<ProtectedRoute module="settings"><Settings /></ProtectedRoute>} />
-        {navigation.slice(1).filter(({ key }) => !['settings', 'categories', 'goldRate', 'products' , 'inventory'].includes(key)).map(({ key, path, module }) => (
+        {navigation.slice(1).filter(({ key }) => !['settings', 'categories', 'goldRate', 'products' , 'inventory', 'sales', 'suppliers', 'purchases'].includes(key)).map(({ key, path, module }) => (
           <Route key={key} path={path} element={<ProtectedRoute module={module}><ModulePlaceholder titleKey={key} /></ProtectedRoute>} />
         ))}
       </Route>

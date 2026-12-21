@@ -31,13 +31,13 @@ export default function StockItems({ filters }) {
     weight: <Weight value={item.net} />,
     barcode: item.barcode || '-',
     status: t(`st_${item.status}`),
-    actions: canChange ? <button type="button" onClick={() => setSelected(item)} className="text-sm font-medium text-primary-dark underline">{t('invChange')}</button> : '-',
+    actions: canChange && item.status !== 'cancelled' ? <button type="button" onClick={() => setSelected(item)} className="text-sm font-medium text-primary-dark underline">{t('invChange')}</button> : '-',
   }));
 
   return (
     <Card title={t('invItems')}>
       <select value={status} aria-label={t('status')} onChange={(e) => setStatus(e.target.value)} className={`${control} mb-4`}>
-        {['all', 'in_stock', 'sold', 'damaged', 'lost'].map((s) => <option key={s} value={s}>{t(s === 'all' ? 'all' : `st_${s}`)}</option>)}
+        {['all', 'in_stock', 'sold', 'damaged', 'lost', 'cancelled'].map((s) => <option key={s} value={s}>{t(s === 'all' ? 'all' : `st_${s}`)}</option>)}
       </select>
       <State query={query} empty={!rows.length}><Table columns={columns} rows={rows} /></State>
       <Pager page={page} pages={query.data?.pagination.pages} onPage={setPage} />
