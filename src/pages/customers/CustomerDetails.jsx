@@ -11,6 +11,7 @@ import { getCustomer, saveCustomer } from '../../services/customer.service.js';
 import { State } from '../inventory/shared.jsx';
 import { ErrorText } from '../purchases/common.jsx';
 import CustomerForm from './CustomerForm.jsx';
+import CustomerPhoto from './CustomerPhoto.jsx';
 import CustomerSales from './CustomerSales.jsx';
 
 export default function CustomerDetails() {
@@ -51,6 +52,7 @@ export default function CustomerDetails() {
           </Card>
         )}
       </State>
+      {c && <CustomerPhoto key={`photo-${id}`} customer={c} canManage={canManage} />}
       {c && user.permissions.includes('sales:view') && <CustomerSales key={id} customerId={id} />}
       {editing && <CustomerForm customer={c} onClose={() => setEditing(false)} />}
     </PageContainer>
