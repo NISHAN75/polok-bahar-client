@@ -4,6 +4,7 @@ import bn from '../locales/bn/common.js';
 import bnCustomers from '../locales/bn/customers.js';
 import bnGoldRates from '../locales/bn/goldRates.js';
 import bnInventory from '../locales/bn/inventory.js';
+import bnPawn from '../locales/bn/pawn.js';
 import bnProducts from '../locales/bn/products.js';
 import bnPurchases from '../locales/bn/purchases.js';
 import bnSales from '../locales/bn/sales.js';
@@ -12,11 +13,12 @@ import en from '../locales/en/common.js';
 import enCustomers from '../locales/en/customers.js';
 import enGoldRates from '../locales/en/goldRates.js';
 import enInventory from '../locales/en/inventory.js';
+import enPawn from '../locales/en/pawn.js';
 import enProducts from '../locales/en/products.js';
 import enPurchases from '../locales/en/purchases.js';
 import enSales from '../locales/en/sales.js';
 
-const dictionaries = { en: { ...en, ...enCategories, ...enGoldRates, ...enProducts, ...enInventory, ...enSales, ...enPurchases, ...enCustomers }, bn: { ...bn, ...bnCategories, ...bnGoldRates, ...bnProducts, ...bnInventory, ...bnSales, ...bnPurchases, ...bnCustomers } };
+const dictionaries = { en: { ...en, ...enCategories, ...enGoldRates, ...enProducts, ...enInventory, ...enSales, ...enPurchases, ...enCustomers, ...enPawn }, bn: { ...bn, ...bnCategories, ...bnGoldRates, ...bnProducts, ...bnInventory, ...bnSales, ...bnPurchases, ...bnCustomers, ...bnPawn } };
 export const LanguageContext = createContext(null);
 
 const readSaved = () => {

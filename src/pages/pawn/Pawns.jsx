@@ -1,0 +1,63 @@
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { useEffect, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import PageContainer from '../../components/common/PageContainer.jsx';
+import PageHeader from '../../components/common/PageHeader.jsx';
+import Button from '../../components/ui/Button.jsx';
+import Card from '../../components/ui/Card.jsx';
+import Table from '../../components/ui/Table.jsx';
+import { useAuth } from '../../hooks/useAuth.js';
+import { useLanguage } from '../../hooks/useLanguage.js';
+import { listPawns } from '../../services/pawn.service.js';
+import { money } from '../../utils/money.js';
+import { gramsText } from '../../utils/weight.js';
+import { control, Pager, State, Weight } from '../inventory/shared.jsx';
+import { dmy, PAWN_STATUS, pointsToWeight } from './pawnUtils.js';
+
+export default function Pawns() {
+  const { t, language } = useLanguage();
+  const { user } = useAuth();
+  const navigate = useNavigate();
+  const [text, setText] = useState('');
+  const [filters, setFilters] = useState({ search: '', status: '', page: 1 });
+  const query = useQuery({ queryKey: ['pawns', filters], queryFn: () => listPawns(filters), placeholderData: keepPreviousData, retry: false });
+
+  useEffect(() => {
+    const timer = setTimeout(() => setFilters((f) => (f.search === text ? f : { ...f, search: text, page: 1 })), 300);
+    return () => clearTimeout(timer);
+  }, [text]);
+
+  const rows = (query.data?.data ?? []).map((p) => {
+    const points = p.items.reduce((sum, item) => sum + item.points, 0);
+    return {
+      id: p._id,
+      ticket: <Link className="text-primary-dark underline" to={`/pawn/${p._id}`}>{p.ticketNo}</Link>,
+      serial: p.serialNo,
+      customer: p.customer.name,
+      mobile: p.customer.mobile,
+      date: dmy(p.pawnDate),
+      weight: <Weight value={{ ...pointsToWeight(points), grams: gramsText(points) }} />,
+      loan: money(p.loanAmount, language),
+      status: t(PAWN_STATUS[p.status]),
+    };
+  });
+  const columns = [['ticket', 'pawnTicket'], ['serial', 'pawnSerial'], ['customer', 'pawnCustomer'], ['mobile', 'pawnMobile'], ['date', 'pawnDate'], ['weight', 'pawnWeight'], ['loan', 'pawnLoan'], ['status', 'status']]
+    .map(([key, label]) => ({ key, label: t(label) }));
+
+  return (
+    <PageContainer>
+      <PageHeader title={t('pawnTitle')} actions={user.permissions.includes('pawn:manage') && <Button onClick={() => navigate('/pawn/new')}>{t('pawnNew')}</Button>} />
+      <Card>
+        <div className="mb-3 flex flex-wrap gap-2">
+          <input className={control} maxLength={80} value={text} onChange={(e) => setText(e.target.value)} placeholder={t('pawnSearch')} aria-label={t('pawnSearch')} />
+          <select className={control} value={filters.status} onChange={(e) => setFilters((f) => ({ ...f, status: e.target.value, page: 1 }))} aria-label={t('status')}>
+            <option value="">{t('all')}</option>
+            {Object.entries(PAWN_STATUS).map(([value, label]) => <option key={value} value={value}>{t(label)}</option>)}
+          </select>
+        </div>
+        <State query={query} empty={!rows.length}><Table columns={columns} rows={rows} /></State>
+        <Pager page={filters.page} pages={query.data?.pagination.pages} onPage={(page) => setFilters((f) => ({ ...f, page }))} />
+      </Card>
+    </PageContainer>
+  );
+}
