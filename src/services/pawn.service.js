@@ -3,6 +3,7 @@ import { changeImage } from './image.service.js';
 
 const data = (request) => request.then((r) => r.data.data);
 export const listPawns = async (params) => (await api.get('/pawns', { params })).data;
+export const listStatements = async (params) => (await api.get('/pawns/statements', { params })).data;
 export const getPawn = (id) => data(api.get(`/pawns/${id}`));
 export const createPawn = (body) => data(api.post('/pawns', body));
 export const uploadItemImage = (pawnId, itemId, file) => changeImage(`/pawns/${pawnId}/items/${itemId}/image`, file);

@@ -46,7 +46,12 @@ export default function Pawns() {
 
   return (
     <PageContainer>
-      <PageHeader title={t('pawnTitle')} actions={user.permissions.includes('pawn:manage') && <Button onClick={() => navigate('/pawn/new')}>{t('pawnNew')}</Button>} />
+      <PageHeader title={t('pawnTitle')} actions={(
+        <div className="flex flex-wrap items-center gap-3">
+          <Link className="text-primary-dark underline" to="/pawn/statements">{t('pawnStatements')}</Link>
+          {user.permissions.includes('pawn:manage') && <Button onClick={() => navigate('/pawn/new')}>{t('pawnNew')}</Button>}
+        </div>
+      )} />
       <Card>
         <div className="mb-3 flex flex-wrap gap-2">
           <input className={control} maxLength={80} value={text} onChange={(e) => setText(e.target.value)} placeholder={t('pawnSearch')} aria-label={t('pawnSearch')} />

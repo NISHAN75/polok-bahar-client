@@ -32,4 +32,7 @@ export default {
   pawnWaHint: 'WhatsApp opens with the message ready. You press Send yourself; nothing is sent automatically.',
   pawnWaBad: 'The mobile number looks incomplete or invalid, so WhatsApp cannot be opened. Correct it on the customer page.',
   pawnWaCallUs: 'Call us', pawnWaStatement: 'Payment history', pawnWaLanguage: 'Message language',
+  pawnWaMonthly: 'Month\'s payments', pawnWaMonth: 'Month',
+  pawnStatements: 'Monthly statements', pawnStType: 'What to send', pawnStMonthly: 'Month\'s payments', pawnStFull: 'Full history',
+  pawnStSend: 'Send on WhatsApp', pawnStPreview: 'See message', pawnStOpened: 'WhatsApp opened this month',
 };

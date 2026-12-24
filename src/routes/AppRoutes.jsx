@@ -10,6 +10,7 @@ import GoldRates from '../pages/goldRate/GoldRates.jsx';
 import Inventory from '../pages/inventory/Inventory.jsx';
 import PawnDetails from '../pages/pawn/PawnDetails.jsx';
 import PawnForm from '../pages/pawn/PawnForm.jsx';
+import PawnStatements from '../pages/pawn/PawnStatements.jsx';
 import Pawns from '../pages/pawn/Pawns.jsx';
 import PaymentReceipt from '../pages/pawn/PaymentReceipt.jsx';
 import Categories from '../pages/products/Categories.jsx';
@@ -53,6 +54,7 @@ export default function AppRoutes() {
         <Route path="/purchases/:id/edit" element={<ProtectedRoute permission="purchases:manage"><PurchaseForm /></ProtectedRoute>} />
         <Route path="/pawn" element={<ProtectedRoute module="pawn"><Pawns /></ProtectedRoute>} />
         <Route path="/pawn/new" element={<ProtectedRoute permission="pawn:manage"><PawnForm /></ProtectedRoute>} />
+        <Route path="/pawn/statements" element={<ProtectedRoute module="pawn"><PawnStatements /></ProtectedRoute>} />
         <Route path="/pawn/:id/payments/:paymentId/receipt" element={<ProtectedRoute module="pawn"><PaymentReceipt /></ProtectedRoute>} />
         <Route path="/pawn/:id" element={<ProtectedRoute module="pawn"><PawnDetails /></ProtectedRoute>} />
         <Route path="/profile" element={<Profile />} />

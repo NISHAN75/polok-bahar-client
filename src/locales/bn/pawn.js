@@ -32,4 +32,7 @@ export default {
   pawnWaHint: 'বার্তাসহ হোয়াটসঅ্যাপ খুলবে। সেন্ড আপনি নিজে চাপবেন; নিজে থেকে কিছু পাঠানো হয় না।',
   pawnWaBad: 'মোবাইল নম্বরটি অসম্পূর্ণ বা ভুল মনে হচ্ছে, তাই হোয়াটসঅ্যাপ খোলা যাচ্ছে না। গ্রাহকের পাতায় নম্বরটি ঠিক করুন।',
   pawnWaCallUs: 'ফোন করুন', pawnWaStatement: 'পেমেন্টের ইতিহাস', pawnWaLanguage: 'বার্তার ভাষা',
+  pawnWaMonthly: 'মাসের পেমেন্ট', pawnWaMonth: 'মাস',
+  pawnStatements: 'মাসিক হিসাব', pawnStType: 'কী পাঠাবেন', pawnStMonthly: 'মাসের পেমেন্ট', pawnStFull: 'পুরো ইতিহাস',
+  pawnStSend: 'হোয়াটসঅ্যাপে পাঠান', pawnStPreview: 'বার্তা দেখুন', pawnStOpened: 'এই মাসে হোয়াটসঅ্যাপ খোলা হয়েছে',
 };
