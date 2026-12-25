@@ -56,9 +56,11 @@ export default function Categories() {
   const run = (type, values) => { if (!mutation.isPending) mutation.mutate({ type, values }); };
   const link = (label, onClick) => <button type="button" onClick={onClick} disabled={mutation.isPending} className="text-sm font-medium text-primary-dark underline">{t(label)}</button>;
 
-  const columns = ['image', 'nameBn', 'nameEn', 'status', 'created', 'actions'].map((key) => ({ key, label: t(key) }));
-  const rows = (query.data?.data ?? []).map((c) => ({
+  const columns = ['serial', 'image', 'nameBn', 'nameEn', 'status', 'created', 'actions'].map((key) => ({ key, label: t(key) }));
+  const { page = 1, limit = 10 } = query.data?.pagination ?? {};
+  const rows = (query.data?.data ?? []).map((c, index) => ({
     id: c._id,
+    serial: ((page - 1) * limit + index + 1).toLocaleString(language === 'bn' ? 'bn-BD' : 'en-GB'),
     image: c.image ? <img src={c.image} alt="" referrerPolicy="no-referrer" className="h-10 w-10 rounded object-cover" /> : <ImageOff className="text-muted" aria-hidden="true" />,
     nameBn: c.nameBn,
     nameEn: c.nameEn,
@@ -72,6 +74,7 @@ export default function Categories() {
       </div>
     ),
   }));
+  
 
   const control = 'rounded-lg border border-line-strong bg-card px-3 py-2 text-sm';
   return (

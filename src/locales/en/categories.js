@@ -1,4 +1,5 @@
 export default {
+  serial: 'SL',
   catTitle: 'Category Management', catAdd: 'Add Category', catEdit: 'Edit Category',
   nameBn: 'Category name (Bengali)', nameEn: 'Category name (English)',
   descriptionBn: 'Description (Bengali)', descriptionEn: 'Description (English)', image: 'Image URL',

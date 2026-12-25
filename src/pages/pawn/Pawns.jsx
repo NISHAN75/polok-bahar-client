@@ -1,4 +1,5 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { ImageOff } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import PageContainer from '../../components/common/PageContainer.jsx';
@@ -27,10 +28,15 @@ export default function Pawns() {
     return () => clearTimeout(timer);
   }, [text]);
 
-  const rows = (query.data?.data ?? []).map((p) => {
+  const { page = 1, limit = 20 } = query.data?.pagination ?? {};
+  const rows = (query.data?.data ?? []).map((p, index) => {
     const points = p.items.reduce((sum, item) => sum + item.points, 0);
     return {
       id: p._id,
+      sl: ((page - 1) * limit + index + 1).toLocaleString(language === 'bn' ? 'bn-BD' : 'en-GB'),
+      image: p.customer.photo
+        ? <img src={p.customer.photo} alt="" className="h-10 w-10 min-w-10 rounded object-cover" />
+        : <ImageOff className="text-muted" aria-hidden="true" />,
       ticket: <Link className="text-primary-dark underline" to={`/pawn/${p._id}`}>{p.ticketNo}</Link>,
       serial: p.serialNo,
       customer: p.customer.name,
@@ -41,7 +47,7 @@ export default function Pawns() {
       status: t(PAWN_STATUS[p.status]),
     };
   });
-  const columns = [['ticket', 'pawnTicket'], ['serial', 'pawnSerial'], ['customer', 'pawnCustomer'], ['mobile', 'pawnMobile'], ['date', 'pawnDate'], ['weight', 'pawnWeight'], ['loan', 'pawnLoan'], ['status', 'status']]
+  const columns = [['sl', 'serial'], ['image', 'image'], ['ticket', 'pawnTicket'], ['serial', 'pawnSerial'], ['customer', 'pawnCustomer'], ['mobile', 'pawnMobile'], ['date', 'pawnDate'], ['weight', 'pawnWeight'], ['loan', 'pawnLoan'], ['status', 'status']]
     .map(([key, label]) => ({ key, label: t(label) }));
 
   return (

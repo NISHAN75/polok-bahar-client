@@ -1,6 +1,7 @@
 export default {
   supNew: 'Add supplier',
   supEdit: 'Edit supplier',
+  supSearch: 'Search by name, mobile or company',
   supName: 'Supplier name',
   supMobile: 'Mobile number',
   supAddress: 'Address',

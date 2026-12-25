@@ -1,6 +1,7 @@
 export default {
   supNew: 'সরবরাহকারী যোগ করুন',
   supEdit: 'সরবরাহকারী সম্পাদনা',
+  supSearch: 'নাম, মোবাইল বা কোম্পানি দিয়ে খুঁজুন',
   supName: 'সরবরাহকারীর নাম',
   supMobile: 'মোবাইল নম্বর',
   supAddress: 'ঠিকানা',

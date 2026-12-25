@@ -17,16 +17,18 @@ export default function SupplierDetails() {
   const { t } = useLanguage();
   const { user } = useAuth();
   const [editing, setEditing] = useState(false);
+  const [notice, setNotice] = useState('');
   const query = useQuery({ queryKey: ['supplier', id], queryFn: () => getSupplier(id), retry: false });
   const s = query.data;
   return (
     <PageContainer>
       <PageHeader title={s?.name ?? t('suppliers')} actions={s && user.permissions.includes('suppliers:manage') && <Button onClick={() => setEditing(true)}>{t('supEdit')}</Button>} />
+      {notice && <p role="status" className="rounded-lg bg-tint p-2 text-sm">{t(notice)}</p>}
       <State query={query}>
-        {s && <Card><p>{s.mobile}</p><p>{s.address}</p><p className="text-muted">{[s.company, s.email, s.notes].filter(Boolean).join(' · ')}</p><p className="text-sm">{t(s.isActive ? 'supActive' : 'supInactive')}</p></Card>}
+        {s && <Card>{s.image && <img src={s.image} alt="" className="mb-3 h-24 w-24 rounded-lg object-cover" />}<p>{s.mobile}</p><p>{s.address}</p><p className="text-muted">{[s.company, s.email, s.notes].filter(Boolean).join(' · ')}</p><p className="text-sm">{t(s.isActive ? 'supActive' : 'supInactive')}</p></Card>}
       </State>
       {user.permissions.includes('purchases:view') && <><h2 className="font-semibold">{t('supHistory')}</h2><PurchaseList supplierId={id} /></>}
-      {editing && <SupplierForm supplier={s} onClose={() => setEditing(false)} />}
+      {editing && <SupplierForm supplier={s} onClose={(result) => { setEditing(false); setNotice(result ?? ''); }} />}
     </PageContainer>
   );
 }

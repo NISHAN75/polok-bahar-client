@@ -1,4 +1,5 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { ImageOff } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import PageContainer from '../../components/common/PageContainer.jsx';
@@ -13,12 +14,12 @@ import { control, Pager, State } from '../inventory/shared.jsx';
 import CustomerForm from './CustomerForm.jsx';
 
 export default function Customers() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const { user } = useAuth();
   const [text, setText] = useState('');
   const [filters, setFilters] = useState({ search: '', status: '', page: 1 });
   const [adding, setAdding] = useState(false);
-  const [saved, setSaved] = useState(false);
+  const [notice, setNotice] = useState('');
   const query = useQuery({ queryKey: ['customers', filters], queryFn: () => listCustomers(filters), placeholderData: keepPreviousData, retry: false });
 
   useEffect(() => {
@@ -26,13 +27,14 @@ export default function Customers() {
     return () => clearTimeout(timer);
   }, [text]);
 
-  const rows = (query.data?.data ?? []).map((c) => ({ id: c._id, name: <Link className="text-primary-dark underline" to={`/customers/${c._id}`}>{c.name}</Link>, mobile: c.mobile, type: c.type || '-', status: t(c.isActive ? 'cusActive' : 'cusInactive') }));
-  const columns = [['name', 'cusName'], ['mobile', 'cusMobile'], ['type', 'cusType'], ['status', 'status']].map(([key, label]) => ({ key, label: t(label) }));
+  const { page = 1, limit = 20 } = query.data?.pagination ?? {};
+  const rows = (query.data?.data ?? []).map((c, index) => ({ id: c._id, serial: ((page - 1) * limit + index + 1).toLocaleString(language === 'bn' ? 'bn-BD' : 'en-GB'), image: c.photo ? <img src={c.photo} alt="" className="h-10 w-10 rounded object-cover" /> : <ImageOff className="text-muted" aria-hidden="true" />, name: <Link className="text-primary-dark underline" to={`/customers/${c._id}`}>{c.name}</Link>, mobile: c.mobile, type: c.type || '-', status: t(c.isActive ? 'cusActive' : 'cusInactive') }));
+  const columns = [['serial', 'serial'], ['image', 'image'], ['name', 'cusName'], ['mobile', 'cusMobile'], ['type', 'cusType'], ['status', 'status']].map(([key, label]) => ({ key, label: t(label) }));
 
   return (
     <PageContainer>
-      <PageHeader title={t('customers')} actions={user.permissions.includes('customers:manage') && <Button onClick={() => { setSaved(false); setAdding(true); }}>{t('cusNew')}</Button>} />
-      {saved && <p role="status" className="rounded-lg bg-tint p-2 text-sm">{t('cusSaved')}</p>}
+      <PageHeader title={t('customers')} actions={user.permissions.includes('customers:manage') && <Button onClick={() => { setNotice(''); setAdding(true); }}>{t('cusNew')}</Button>} />
+      {notice && <p role="status" className="rounded-lg bg-tint p-2 text-sm">{t(notice)}</p>}
       <Card>
         <div className="mb-3 flex flex-wrap gap-2">
           <input className={control} maxLength={80} value={text} onChange={(e) => setText(e.target.value)} placeholder={t('cusSearch')} aria-label={t('cusSearch')} />
@@ -43,7 +45,7 @@ export default function Customers() {
         <State query={query} empty={!rows.length}><Table columns={columns} rows={rows} /></State>
         <Pager page={filters.page} pages={query.data?.pagination.pages} onPage={(page) => setFilters((f) => ({ ...f, page }))} />
       </Card>
-      {adding && <CustomerForm onClose={(ok) => { setAdding(false); setSaved(!!ok); }} />}
+      {adding && <CustomerForm onClose={(result) => { setAdding(false); setNotice(result ?? ''); }} />}
     </PageContainer>
   );
 }

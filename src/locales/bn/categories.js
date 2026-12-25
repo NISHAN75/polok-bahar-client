@@ -1,4 +1,5 @@
 export default {
+  serial: 'ক্রমিক',
   catTitle: 'ক্যাটাগরি ব্যবস্থাপনা', catAdd: 'ক্যাটাগরি যোগ করুন', catEdit: 'ক্যাটাগরি সম্পাদনা',
   nameBn: 'ক্যাটাগরির নাম (বাংলা)', nameEn: 'ক্যাটাগরির নাম (ইংরেজি)',
   descriptionBn: 'বিবরণ (বাংলা)', descriptionEn: 'বিবরণ (ইংরেজি)', image: 'ছবির লিংক (URL)',
