@@ -15,14 +15,16 @@ import { gramsText } from '../../utils/weight.js';
 import { control, Pager, State, Weight } from '../inventory/shared.jsx';
 import { todayDhaka } from './pawnSchema.js';
 import { daysBetween, daysText, dmy, PAWN_STATUS, pointsToWeight } from './pawnUtils.js';
+import { usePawnBook } from './usePawnBook.js';
 
 export default function Pawns() {
+  const { book, base } = usePawnBook();
   const { t, language } = useLanguage();
   const { user } = useAuth();
   const navigate = useNavigate();
   const [text, setText] = useState('');
   const [filters, setFilters] = useState({ search: '', status: '', page: 1 });
-  const query = useQuery({ queryKey: ['pawns', filters], queryFn: () => listPawns(filters), placeholderData: keepPreviousData, retry: false });
+  const query = useQuery({ queryKey: ['pawns', book, filters], queryFn: () => listPawns({ ...filters, book }), placeholderData: keepPreviousData, retry: false });
 
   useEffect(() => {
     const timer = setTimeout(() => setFilters((f) => (f.search === text ? f : { ...f, search: text, page: 1 })), 300);
@@ -38,27 +40,30 @@ export default function Pawns() {
       image: p.customer.photo
         ? <img src={p.customer.photo} alt="" className="h-10 w-10 min-w-10 rounded object-cover" />
         : <ImageOff className="text-muted" aria-hidden="true" />,
-      ticket: <Link className="text-primary-dark underline" to={`/pawn/${p._id}`}>{p.ticketNo}</Link>,
+      ticket: <Link className="text-primary-dark underline" to={`${base}/${p._id}`}>{p.ticketNo}</Link>,
       serial: p.serialNo,
       customer: p.customer.name,
       mobile: p.customer.mobile,
       date: dmy(p.pawnDate),
-      days: daysText(daysBetween(p.pawnDate, p.settlement?.date ?? todayDhaka()), language), // stops on the settlement date
+      days: daysText(daysBetween(p.pawnDate, p.settlement?.date ?? p.cancellation?.date ?? todayDhaka()), language), // stops on the settlement date
       weight: <Weight value={{ ...pointsToWeight(points), grams: gramsText(points) }} />,
       loan: money(p.loanAmount, language),
       status: t(PAWN_STATUS[p.status]),
+      actions: p.status === 'active' && user.permissions.includes('pawn:editPayment')
+        ? <Link className="text-primary-dark underline" to={`${base}/${p._id}/edit`}>{t('pawnEditAction')}</Link>
+        : null,
     };
   });
   const columns = [['sl', 'serial'], ['image', 'image'], ['ticket', 'pawnTicket'], ['serial', 'pawnSerial'], ['customer', 'pawnCustomer'], ['mobile', 'pawnMobile'], 
-  ['days', 'pawnDuration'],['date', 'pawnDate'], ['weight', 'pawnWeight'], ['loan', 'pawnLoan'], ['status', 'status']]
+  ['days', 'pawnDuration'],['date', 'pawnDate'], ['weight', 'pawnWeight'], ['loan', 'pawnLoan'], ['status', 'status'], ['actions', 'pawnActions']]
     .map(([key, label]) => ({ key, label: t(label) }));
 
   return (
     <PageContainer>
-      <PageHeader title={t('pawnTitle')} actions={(
+      <PageHeader title={t(book === 2 ? 'pawn2' : 'pawnTitle')} actions={(
         <div className="flex flex-wrap items-center gap-3">
-          <Link className="text-primary-dark underline" to="/pawn/statements">{t('pawnStatements')}</Link>
-          {user.permissions.includes('pawn:manage') && <Button onClick={() => navigate('/pawn/new')}>{t('pawnNew')}</Button>}
+          <Link className="text-primary-dark underline" to={`${base}/statements`}>{t('pawnStatements')}</Link>
+          {user.permissions.includes('pawn:manage') && <Button onClick={() => navigate(`${base}/new`)}>{t('pawnNew')}</Button>}
         </div>
       )} />
       <Card>

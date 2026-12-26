@@ -14,7 +14,7 @@ export function pointsToWeight(points) {
 // 2026-12-30 -> 30/12/2026
 export const dmy = (date) => date.split('-').reverse().join('/');
 
-export const PAWN_STATUS = { active: 'pawnActive', settled: 'pawnSettled', returned: 'pawnReturned' };
+export const PAWN_STATUS = { active: 'pawnActive', settled: 'pawnSettled', returned: 'pawnReturned', cancelled: 'pawnCancelled' };
 
 // Whole days from one YYYY-MM-DD date to another: 2026-12-25 -> 2026-12-26 is 1.
 export const daysBetween = (from, to) => Math.max(0, Math.round((Date.parse(to) - Date.parse(from)) / 86400000));

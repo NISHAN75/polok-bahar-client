@@ -9,6 +9,7 @@ import { money } from '../../utils/money.js';
 import { State } from '../inventory/shared.jsx';
 import { dmy } from './pawnUtils.js';
 import { addTaka } from './paymentSchema.js';
+import { usePawnBook } from './usePawnBook.js';
 
 const Line = ({ label, children }) => <p className="text-sm"><span className="font-semibold">{label}: </span>{children}</p>;
 const Row = ({ label, value, bold }) => (
@@ -17,6 +18,7 @@ const Row = ({ label, value, bold }) => (
 
 // Printable payment receipt. Plain black on white so it prints clearly.
 export default function PaymentReceipt() {
+  const { base } = usePawnBook();
   const { id, paymentId } = useParams();
   const { t, language } = useLanguage();
   const query = useQuery({ queryKey: ['pawn-receipt', id, paymentId], queryFn: () => getPayment(id, paymentId), retry: false });
@@ -27,7 +29,7 @@ export default function PaymentReceipt() {
     <PageContainer>
       <PageHeader title={payment?.receiptNo ?? t('pawnReceiptTitle')} actions={(
         <div className="flex items-center gap-3">
-          <Link className="text-primary-dark underline" to={`/pawn/${id}`}>{t('pawnBackToPawn')}</Link>
+          <Link className="text-primary-dark underline" to={`${base}/${id}`}>{t('pawnBackToPawn')}</Link>
           {payment && <Button onClick={() => window.print()}>{t('pawnPrintReceipt')}</Button>}
         </div>
       )} />

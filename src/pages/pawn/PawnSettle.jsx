@@ -11,6 +11,7 @@ import { money } from '../../utils/money.js';
 import { ErrorText } from '../purchases/common.jsx';
 import { todayDhaka } from './pawnSchema.js';
 import { dmy } from './pawnUtils.js';
+import { usePawnBook } from './usePawnBook.js';
 
 const Line = ({ label, value, strong }) => (
   <div className={`flex justify-between gap-4 text-sm ${strong ? 'border-t border-line pt-2 text-base font-bold' : ''}`}><span>{label}</span><span>{value}</span></div>
@@ -18,6 +19,7 @@ const Line = ({ label, value, strong }) => (
 
 // Close the loan: shows what is owed on the chosen date (worked out by the server), then settles after a confirmation.
 export default function PawnSettle({ pawn }) {
+  const { base } = usePawnBook();
   const { t, language } = useLanguage();
   const { user } = useAuth();
   const navigate = useNavigate();
@@ -37,7 +39,7 @@ export default function PawnSettle({ pawn }) {
     mutationFn: () => settlePawn({ id: pawn._id, date, note }),
     onSuccess: ({ paymentId }) => {
       ['pawn', 'pawn-ledger', 'pawn-returns', 'pawns'].forEach((key) => client.invalidateQueries({ queryKey: [key] }));
-      if (paymentId) navigate(`/pawn/${pawn._id}/payments/${paymentId}/receipt`);
+      if (paymentId) navigate(`${base}/${pawn._id}/payments/${paymentId}/receipt`);
     },
   });
 
@@ -52,7 +54,7 @@ export default function PawnSettle({ pawn }) {
           <Line label={t('pawnBalInterest')} value={m(s.interest)} />
           <Line label={t('pawnSettledAmount')} value={m(s.amount)} strong />
         </div>
-        {s.payment ? <Link className="mt-2 inline-block text-primary-dark underline" to={`/pawn/${pawn._id}/payments/${s.payment}/receipt`}>{t('pawnReceipt')}</Link> : <p className="mt-2 text-sm text-muted">{t('pawnNothingDue')}</p>}
+        {s.payment ? <Link className="mt-2 inline-block text-primary-dark underline" to={`${base}/${pawn._id}/payments/${s.payment}/receipt`}>{t('pawnReceipt')}</Link> : <p className="mt-2 text-sm text-muted">{t('pawnNothingDue')}</p>}
       </Card>
     ) : null;
   }

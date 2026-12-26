@@ -9,9 +9,11 @@ import { addPayment } from '../../services/pawn.service.js';
 import { ErrorText } from '../purchases/common.jsx';
 import { todayDhaka } from './pawnSchema.js';
 import { paymentSchema } from './paymentSchema.js';
+import { usePawnBook } from './usePawnBook.js';
 
 // Receive a payment. After saving, the printable receipt opens.
 export default function PaymentForm({ pawnId }) {
+  const { base } = usePawnBook();
   const { t } = useLanguage();
   const navigate = useNavigate();
   const client = useQueryClient();
@@ -23,7 +25,7 @@ export default function PaymentForm({ pawnId }) {
     mutationFn: (values) => addPayment({ id: pawnId, ...values }),
     onSuccess: ({ payment }) => {
       client.invalidateQueries({ queryKey: ['pawn-ledger', pawnId] });
-      navigate(`/pawn/${pawnId}/payments/${payment._id}/receipt`);
+      navigate(`${base}/${pawnId}/payments/${payment._id}/receipt`);
     },
   });
 

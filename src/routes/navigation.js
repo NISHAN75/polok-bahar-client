@@ -7,6 +7,7 @@ export const navigation = [
   item('goldRate', '/gold-rate', TrendingUp), item('sales', '/sales', ShoppingCart),
   item('purchases', '/purchases', PackagePlus), item('customers', '/customers', Users),
   item('suppliers', '/suppliers', Truck), item('pawn', '/pawn', HandCoins),
+  { ...item('pawn2', '/pawn2', HandCoins), module: 'pawn' },
   item('accounting', '/accounting', BookOpen), item('expenses', '/expenses', Wallet),
   item('reports', '/reports', ChartColumn), item('employees', '/employees', UserCog),
   item('settings', '/settings', Settings),

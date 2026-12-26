@@ -1,7 +1,7 @@
 export default {
   dashboard: 'ড্যাশবোর্ড', products: 'পণ্য', categories: 'ক্যাটাগরি', inventory: 'স্বর্ণ মজুদ',
   goldRate: 'স্বর্ণের দর', sales: 'বিক্রয় / পিওএস', purchases: 'ক্রয়', customers: 'ক্রেতা',
-  suppliers: 'সরবরাহকারী', pawn: 'বন্ধক ব্যবস্থাপনা', accounting: 'হিসাবরক্ষণ', expenses: 'খরচ',
+  suppliers: 'সরবরাহকারী', pawn: 'বন্ধক ব্যবস্থাপনা', pawn2: 'বন্ধক ব্যবস্থাপনা ২', accounting: 'হিসাবরক্ষণ', expenses: 'খরচ',
   reports: 'রিপোর্ট', employees: 'কর্মচারী', settings: 'সেটিংস',
   menu: 'মেনু খুলুন', close: 'মেনু বন্ধ করুন', sample: 'শুধু নকশার জন্য নমুনা তথ্য',
   perBhori: 'প্রতি ভরি (টাকা)', traditional: 'সনাতন', todaySales: 'আজকের বিক্রয়',

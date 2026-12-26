@@ -6,6 +6,8 @@ export const listPawns = async (params) => (await api.get('/pawns', { params }))
 export const listStatements = async (params) => (await api.get('/pawns/statements', { params })).data;
 export const getPawn = (id) => data(api.get(`/pawns/${id}`));
 export const createPawn = (body) => data(api.post('/pawns', body));
+export const updatePawn = ({ id, ...body }) => data(api.patch(`/pawns/${id}`, body));
+export const cancelPawn = ({ id, ...body }) => data(api.post(`/pawns/${id}/cancel`, body));
 export const uploadItemImage = (pawnId, itemId, file) => changeImage(`/pawns/${pawnId}/items/${itemId}/image`, file);
 
 // Payments: { pawn, summary, payments } for a pawn, and { pawn, payment } for one receipt.

@@ -9,7 +9,7 @@ import { control as selectClass } from '../inventory/shared.jsx';
 import { newPawnItem, PURITY_OPTIONS } from './pawnSchema.js';
 
 // One block per gold item: name, weight (vori / ana / roti / point), purity and a photo or sketch.
-export default function PawnItems({ control, register, errors, setFile }) {
+export default function PawnItems({ control, register, errors, setFile, locked = false }) {
   const { t, language } = useLanguage();
   const { fields, append, remove } = useFieldArray({ control, name: 'items' });
   const rows = useWatch({ control, name: 'items' }) ?? [];
@@ -30,7 +30,7 @@ export default function PawnItems({ control, register, errors, setFile }) {
           <div key={field.id} className="space-y-2 rounded-lg border border-line bg-card p-3">
             <div className="flex items-center justify-between">
               <span className="text-sm font-semibold">{t('pawnItem')} {i + 1}</span>
-              {fields.length > 1 && (
+              {!locked && fields.length > 1 && (
                 <button type="button" onClick={() => { setFile(rows[i]?.uid, null); remove(i); }} title={t('pawnRemoveItem')} aria-label={t('pawnRemoveItem')} className="rounded p-1 text-danger hover:bg-danger-tint"><Trash2 size={16} /></button>
               )}
             </div>
@@ -38,7 +38,7 @@ export default function PawnItems({ control, register, errors, setFile }) {
               <Input label={t('pawnItemName')} maxLength={120} error={e?.name && t(e.name.message)} {...register(`items.${i}.name`)} />
               <div>
                 <label className="mb-1 block text-sm font-medium">{t('pawnPurity')}</label>
-                <select className={`${selectClass} w-full`} {...register(`items.${i}.purity`)}>
+                <select disabled={locked} className={`${selectClass} w-full`} {...register(`items.${i}.purity`)}>
                   <option value="">{t('pawnNoPurity')}</option>
                   {PURITY_OPTIONS.map((p) => <option key={p}>{p}</option>)}
                 </select>
@@ -47,21 +47,21 @@ export default function PawnItems({ control, register, errors, setFile }) {
             <Input label={t('pawnItemDesc')} maxLength={500} error={e?.description && t(e.description.message)} {...register(`items.${i}.description`)} />
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
               {['vori', 'ana', 'roti', 'point'].map((unit) => (
-                <Input key={unit} inputMode="numeric" placeholder="0" label={t(`u_${unit}`)} {...register(`items.${i}.${unit}`)} />
+                <Input key={unit} readOnly={locked} inputMode="numeric" placeholder="0" label={t(`u_${unit}`)} {...register(`items.${i}.${unit}`)} />
               ))}
             </div>
             {weightError && <p role="alert" className="text-sm text-danger">{t(weightError)}</p>}
             {points > 0 && points <= MAX_POINTS && <p className="text-sm text-muted">{t('iGrams')}: <strong>{formatGrams(gramsText(points), language)} g</strong></p>}
             <div>
               <p className="mb-1 text-sm font-medium">{t('pawnItemImage')}</p>
-              <ImagePicker value="" onChange={(file) => setFile(rows[i].uid, file)} />
+              <ImagePicker value={rows[i]?.image ?? ''} onChange={(file) => setFile(rows[i].uid, file)} />
             </div>
           </div>
         );
       })}
 
       {listError && <p role="alert" className="text-sm text-danger">{t(listError)}</p>}
-      {fields.length < 20 && (
+      {!locked && fields.length < 20 && (
         <Button variant="secondary" className="flex items-center gap-1" onClick={() => append(newPawnItem())}><Plus size={16} />{t('pawnAddItem')}</Button>
       )}
     </section>

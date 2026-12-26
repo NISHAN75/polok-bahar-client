@@ -5,9 +5,11 @@ import { useLanguage } from '../../hooks/useLanguage.js';
 import { money } from '../../utils/money.js';
 import { dmy } from './pawnUtils.js';
 import { addTaka, editValue } from './paymentSchema.js';
+import { usePawnBook } from './usePawnBook.js';
 
 // Payments in date order, each with its interest/principal split, a receipt link and its correction history.
 export default function PaymentHistory({ pawnId, payments, canEdit, onEdit }) {
+  const { base } = usePawnBook();
   const { t, language } = useLanguage();
   const fmtMoney = (v) => money(v, language);
   const fmtTime = (value) => new Date(value).toLocaleString(language === 'bn' ? 'bn-BD' : 'en-GB', { timeZone: 'Asia/Dhaka' });
@@ -22,7 +24,7 @@ export default function PaymentHistory({ pawnId, payments, canEdit, onEdit }) {
     remaining: fmtMoney(addTaka(p.split.principalAfter, p.split.interestDueAfter)),
     actions: (
       <span className="flex items-center gap-3">
-        <Link className="text-primary-dark underline" to={`/pawn/${pawnId}/payments/${p._id}/receipt`}>{t('pawnReceipt')}</Link>
+        <Link className="text-primary-dark underline" to={`${base}/${pawnId}/payments/${p._id}/receipt`}>{t('pawnReceipt')}</Link>
         {canEdit && <button type="button" className="text-primary-dark underline" onClick={() => onEdit(p)}>{t('pawnEditPayment')}</button>}
       </span>
     ),

@@ -16,8 +16,10 @@ import { ErrorText } from '../purchases/common.jsx';
 import CustomerPicker from '../sales/CustomerPicker.jsx';
 import PawnItems from './PawnItems.jsx';
 import { newPawnItem, pawnSchema, toApiPawn, todayDhaka } from './pawnSchema.js';
+import { usePawnBook } from './usePawnBook.js';
 
 export default function PawnForm() {
+  const { book, base } = usePawnBook();
   const { t } = useLanguage();
   const navigate = useNavigate();
   const client = useQueryClient();
@@ -35,7 +37,7 @@ export default function PawnForm() {
 
   const save = useMutation({
     mutationFn: async (values) => {
-      const pawn = await createPawn(toApiPawn(customer._id, values));
+      const pawn = await createPawn({ ...toApiPawn(customer._id, values), book });
       let failed = 0;
       // The pawn is saved first; then each item's photo or sketch is uploaded.
       for (const [index, row] of values.items.entries()) {
@@ -47,7 +49,7 @@ export default function PawnForm() {
     },
     onSuccess: (failed) => {
       client.invalidateQueries({ queryKey: ['pawns'] });
-      if (failed) setFailedImages(failed); else navigate('/pawn');
+      if (failed) setFailedImages(failed); else navigate(base);
     },
   });
 
@@ -62,7 +64,7 @@ export default function PawnForm() {
         <PageHeader title={t('pawnEntryTitle')} />
         <Card>
           <p role="alert" className="text-sm text-danger">{t('pawnImageFailed')}</p>
-          <Button className="mt-3" onClick={() => navigate('/pawn')}>{t('pawnGoList')}</Button>
+          <Button className="mt-3" onClick={() => navigate(base)}>{t('pawnGoList')}</Button>
         </Card>
       </PageContainer>
     );
@@ -110,7 +112,7 @@ export default function PawnForm() {
 
         <ErrorText error={save.error} />
         <div className="flex justify-end gap-2">
-          <Button variant="secondary" onClick={() => navigate('/pawn')}>{t('cancel')}</Button>
+          <Button variant="secondary" onClick={() => navigate(base)}>{t('cancel')}</Button>
           <Button type="submit" disabled={save.isPending}>{t(save.isPending ? 'pawnSaving' : 'pawnSave')}</Button>
         </div>
       </form>

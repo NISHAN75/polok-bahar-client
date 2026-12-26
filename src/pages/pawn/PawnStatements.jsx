@@ -11,6 +11,7 @@ import { whatsappLink } from '../../utils/whatsapp.js';
 import { control, Pager, State } from '../inventory/shared.jsx';
 import { todayDhaka } from './pawnSchema.js';
 import { buildStatement } from './statementText.js';
+import { usePawnBook } from './usePawnBook.js';
 
 // Remembers, on this computer only, which pawns had WhatsApp opened in the current month.
 // It cannot know whether Send was pressed.
@@ -21,6 +22,7 @@ const readOpened = () => {
 
 // All active pawns with a ready WhatsApp message each. The shop opens them one by one and presses Send.
 export default function PawnStatements() {
+  const { book, base } = usePawnBook();
   const { t, language } = useLanguage();
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
@@ -28,7 +30,7 @@ export default function PawnStatements() {
   const [month, setMonth] = useState(todayDhaka().slice(0, 7));
   const [messageLanguage, setMessageLanguage] = useState(language);
   const [opened, setOpened] = useState(readOpened);
-  const query = useQuery({ queryKey: ['pawns', 'statements', search, page], queryFn: () => listStatements({ search, page }), placeholderData: keepPreviousData, retry: false });
+  const query = useQuery({ queryKey: ['pawns', 'statements', book, search, page], queryFn: () => listStatements({ search, page, book }), placeholderData: keepPreviousData, retry: false });
   const rows = query.data?.data ?? [];
 
   const markOpened = (id) => setOpened((list) => {
@@ -39,7 +41,7 @@ export default function PawnStatements() {
 
   return (
     <PageContainer>
-      <PageHeader title={t('pawnStatements')} actions={<Link className="text-primary-dark underline" to="/pawn">{t('pawnBack')}</Link>} />
+      <PageHeader title={t('pawnStatements')} actions={<Link className="text-primary-dark underline" to={`${base}`}>{t('pawnBack')}</Link>} />
       <Card>
         <div className="mb-3 flex flex-wrap gap-2">
           <input className={control} maxLength={80} value={search} onChange={(e) => { setSearch(e.target.value); setPage(1); }} placeholder={t('pawnSearch')} aria-label={t('pawnSearch')} />
@@ -65,7 +67,7 @@ export default function PawnStatements() {
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="text-sm">
                       <p className="font-semibold">{pawn.customer.name} · {pawn.contactMobile}</p>
-                      <p><Link className="text-primary-dark underline" to={`/pawn/${pawn._id}`}>{pawn.ticketNo}</Link> · {t('pawnBalTotal')}: {money(summary.totalOutstanding, language)}</p>
+                      <p><Link className="text-primary-dark underline" to={`${base}/${pawn._id}`}>{pawn.ticketNo}</Link> · {t('pawnBalTotal')}: {money(summary.totalOutstanding, language)}</p>
                       {opened.includes(pawn._id) && <p className="text-xs text-muted">{t('pawnStOpened')}</p>}
                     </div>
                     {link

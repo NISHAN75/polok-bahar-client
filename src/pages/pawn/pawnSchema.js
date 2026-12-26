@@ -9,6 +9,7 @@ const text = (max) => z.string().trim().max(max, 'pawnTooLong');
 export const PURITY_OPTIONS = ['24K', '22K', '21K', '18K'];
 
 const item = z.object({
+  _id: z.string().optional(), // set for an item that is already saved
   uid: z.string(), // local id, links a row to its chosen image file
   name: z.string().trim().min(1, 'pawnNeedItemName').max(120, 'pawnTooLong'),
   description: text(500),
@@ -36,5 +37,5 @@ export const toApiPawn = (customerId, values) => ({
   loanAmount: values.loanAmount,
   interestRate: values.interestRate,
   notes: values.notes,
-  items: values.items.map(({ name, description, purity, vori, ana, roti, point }) => ({ name, description, purity, weight: { vori, ana, roti, point } })),
+  items: values.items.map(({ _id, name, description, purity, vori, ana, roti, point }) => ({ ...(_id && { _id }), name, description, purity, weight: { vori, ana, roti, point } })),
 });
