@@ -30,7 +30,7 @@ export default function PawnForm() {
   const setFile = (uid, file) => { if (!uid) return; if (file) files.current[uid] = file; else delete files.current[uid]; };
   const { register, control, handleSubmit, formState: { errors } } = useForm({
     resolver: zodResolver(pawnSchema),
-    defaultValues: { pawnDate: todayDhaka(), loanAmount: '', notes: '', items: [newPawnItem()] },
+    defaultValues: { pawnDate: todayDhaka(), loanAmount: '', interestRate: '4', notes: '', items: [newPawnItem()] },
   });
 
   const save = useMutation({
@@ -95,9 +95,10 @@ export default function PawnForm() {
         </Card>
 
         <Card>
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid gap-3 sm:grid-cols-3">
             <Input type="date" label={t('pawnDate')} error={errors.pawnDate && t(errors.pawnDate.message)} {...register('pawnDate')} />
             <Input inputMode="decimal" label={t('pawnLoan')} placeholder="0" error={errors.loanAmount && t(errors.loanAmount.message)} {...register('loanAmount')} />
+            <Input inputMode="decimal" label={`${t('pawnInterestRate')} (% ${t('pawnPerMonth')})`} error={errors.interestRate && t(errors.interestRate.message)} {...register('interestRate')} />
           </div>
         </Card>
 

@@ -9,7 +9,8 @@ export default {
   pawnItemsTitle: 'স্বর্ণের জিনিস', pawnItem: 'জিনিস', pawnItemName: 'জিনিসের নাম', pawnItemDesc: 'বিবরণ (ঐচ্ছিক)', pawnPurity: 'ক্যারেট', pawnNoPurity: 'জানা নেই',
   pawnItemImage: 'জিনিসের ছবি বা হাতে আঁকা স্কেচ', pawnAddItem: 'আরেকটি জিনিস যোগ করুন', pawnRemoveItem: 'জিনিস সরান', pawnNotes: 'নোট (ঐচ্ছিক)',
   pawnNeedItemName: 'জিনিসের নাম লিখুন', pawnNeedWeight: 'স্বর্ণের ওজন লিখুন', pawnBadNumber: 'সঠিক সংখ্যা লিখুন', pawnBadDate: 'সঠিক তারিখ দিন',
-  pawnBadLoan: 'কমপক্ষে ১ টাকা ঋণ লিখুন (দশমিকের পর ২ ঘর পর্যন্ত)', pawnTooLong: 'অনেক বড়', pawnNeedItem: 'কমপক্ষে একটি জিনিস যোগ করুন', pawnTooManyItems: 'সর্বোচ্চ ২০টি জিনিস',
+  pawnBadLoan: 'কমপক্ষে ১ টাকা ঋণ লিখুন (দশমিকের পর ২ ঘর পর্যন্ত)', 
+  pawnBadRate: '০ থেকে ১০০ এর মধ্যে সুদের হার লিখুন (দশমিকের পর ২ ঘর পর্যন্ত)',pawnTooLong: 'অনেক বড়', pawnNeedItem: 'কমপক্ষে একটি জিনিস যোগ করুন', pawnTooManyItems: 'সর্বোচ্চ ২০টি জিনিস',
   pawnSave: 'বন্ধক সংরক্ষণ করুন', pawnSaving: 'সংরক্ষণ হচ্ছে…', pawnGoList: 'বন্ধকের তালিকায় যান',
   pawnImageFailed: 'বন্ধক সংরক্ষিত হয়েছে, কিন্তু কিছু জিনিসের ছবি আপলোড হয়নি। বন্ধকটি খুলে আবার আপলোড করুন।',
   pawnTicketTitle: 'বন্ধক টিকেট', pawnAddress: 'ঠিকানা', pawnNo: 'নং', pawnTotalWeight: 'মোট ওজন', pawnNoteLabel: 'নোট',
@@ -38,4 +39,5 @@ export default {
   pawnStatements: 'মাসিক হিসাব', pawnStType: 'কী পাঠাবেন', pawnStMonthly: 'মাসের পেমেন্ট', pawnStFull: 'পুরো ইতিহাস',
   pawnStSend: 'হোয়াটসঅ্যাপে পাঠান', pawnStPreview: 'বার্তা দেখুন', pawnStOpened: 'এই মাসে হোয়াটসঅ্যাপ খোলা হয়েছে',
   pawnDuration: 'লোনের মেয়াদ',
+  
 };

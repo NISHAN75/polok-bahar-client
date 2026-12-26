@@ -19,6 +19,7 @@ const item = z.object({
 export const pawnSchema = z.object({
   pawnDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'pawnBadDate'),
   loanAmount: z.string().trim().regex(/^\d{1,11}(\.\d{1,2})?$/, 'pawnBadLoan').refine((v) => Number(v) >= 1, 'pawnBadLoan').transform(Number),
+  interestRate: z.string().trim().regex(/^\d{1,3}(\.\d{1,2})?$/, 'pawnBadRate').refine((v) => Number(v) <= 100, 'pawnBadRate').transform(Number),
   notes: text(500),
   items: z.array(item).min(1, 'pawnNeedItem').max(20, 'pawnTooManyItems'),
 });
@@ -33,6 +34,7 @@ export const toApiPawn = (customerId, values) => ({
   customerId,
   pawnDate: values.pawnDate,
   loanAmount: values.loanAmount,
+  interestRate: values.interestRate,
   notes: values.notes,
   items: values.items.map(({ name, description, purity, vori, ana, roti, point }) => ({ name, description, purity, weight: { vori, ana, roti, point } })),
 });

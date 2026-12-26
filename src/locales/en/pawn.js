@@ -9,7 +9,8 @@ export default {
   pawnItemsTitle: 'Gold items', pawnItem: 'Item', pawnItemName: 'Item name', pawnItemDesc: 'Description (optional)', pawnPurity: 'Purity', pawnNoPurity: 'Not known',
   pawnItemImage: 'Item photo or hand-drawn sketch', pawnAddItem: 'Add another item', pawnRemoveItem: 'Remove item', pawnNotes: 'Notes (optional)',
   pawnNeedItemName: 'Enter the item name', pawnNeedWeight: 'Enter the gold weight', pawnBadNumber: 'Enter a valid number', pawnBadDate: 'Enter a valid date',
-  pawnBadLoan: 'Enter a loan amount of at least 1 (up to 2 decimals)', pawnTooLong: 'Too long', pawnNeedItem: 'Add at least one item', pawnTooManyItems: 'At most 20 items',
+  pawnBadLoan: 'Enter a loan amount of at least 1 (up to 2 decimals)', 
+  pawnBadRate: 'Enter a rate from 0 to 100 (up to 2 decimals)',pawnTooLong: 'Too long', pawnNeedItem: 'Add at least one item', pawnTooManyItems: 'At most 20 items',
   pawnSave: 'Save pawn', pawnSaving: 'Saving…', pawnGoList: 'Go to pawn list',
   pawnImageFailed: 'The pawn was saved, but some item photos could not be uploaded. Open the pawn and upload them again.',
   pawnTicketTitle: 'Pawn ticket', pawnAddress: 'Address', pawnNo: 'No.', pawnTotalWeight: 'Total weight', pawnNoteLabel: 'Notes',
@@ -38,4 +39,5 @@ export default {
   pawnStatements: 'Monthly statements', pawnStType: 'What to send', pawnStMonthly: 'Month\'s payments', pawnStFull: 'Full history',
   pawnStSend: 'Send on WhatsApp', pawnStPreview: 'See message', pawnStOpened: 'WhatsApp opened this month',
   pawnDuration: 'Loan duration',
+  
 };
