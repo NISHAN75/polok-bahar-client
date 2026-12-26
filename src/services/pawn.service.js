@@ -14,6 +14,8 @@ export const getPayment = (id, paymentId) => data(api.get(`/pawns/${id}/payments
 export const addPayment = ({ id, ...body }) => data(api.post(`/pawns/${id}/payments`, body));
 export const editPayment = ({ id, paymentId, ...body }) => data(api.patch(`/pawns/${id}/payments/${paymentId}`, body));
 
+export const addAdjustment = ({ id, ...body }) => data(api.post(`/pawns/${id}/adjustments`, body));
+
 // Closing the loan and handing the gold back.
 export const getSettlement = (id, date) => data(api.get(`/pawns/${id}/settlement`, { params: { date } }));
 export const settlePawn = ({ id, ...body }) => data(api.post(`/pawns/${id}/settle`, body));

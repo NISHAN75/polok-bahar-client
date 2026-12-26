@@ -1,4 +1,5 @@
 export default {
+  pawnAdjTitle: 'আসল / সুদের হার সংশোধন', pawnAdjReason: 'কারণ', pawnAdjHint: 'আজ থেকে কার্যকর। আগে ধরা সুদ বদলাবে না।', pawnAdjHistory: 'সংশোধনের ইতিহাস', pawnAdjBy: 'সংশোধনকারী', pawnAdjBad: 'সঠিক সংখ্যা লিখুন (দশমিকের পর ২ ঘর পর্যন্ত)', pawnAdjNeedReason: 'কারণ লিখুন', pawnAdjNothing: 'আগে আসল বা সুদের হার বদলান',
   pawnMonths: 'মাস', pawnMonthly: 'মাসিক সুদ', pawnMonthPeriod: 'সময়কাল', pawnMonthPrincipal: 'আসল', pawnMonthInterest: 'সুদ',
   pawnTitle: 'বন্ধক ব্যবস্থাপনা', pawnSearch: 'টিকেট, সিরিয়াল, নাম বা মোবাইল দিয়ে খুঁজুন', pawnSerial: 'সিরিয়াল নং', pawnTicket: 'টিকেট নং',
   pawnCustomer: 'গ্রাহক', pawnMobile: 'মোবাইল', pawnDate: 'বন্ধকের তারিখ', pawnWeight: 'স্বর্ণের ওজন', pawnLoan: 'ঋণের পরিমাণ',
