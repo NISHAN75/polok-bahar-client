@@ -1,5 +1,5 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
-import { ImageOff } from 'lucide-react';
+import { ImageOff, MessageCircle } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import PageContainer from '../../components/common/PageContainer.jsx';
@@ -12,6 +12,7 @@ import { useLanguage } from '../../hooks/useLanguage.js';
 import { listCustomers } from '../../services/customer.service.js';
 import { control, Pager, State } from '../inventory/shared.jsx';
 import CustomerForm from './CustomerForm.jsx';
+import CustomerWhatsApp from './CustomerWhatsApp.jsx';
 
 export default function Customers() {
   const { t, language } = useLanguage();
@@ -20,6 +21,7 @@ export default function Customers() {
   const [filters, setFilters] = useState({ search: '', status: '', page: 1 });
   const [adding, setAdding] = useState(false);
   const [notice, setNotice] = useState('');
+  const [messaging, setMessaging] = useState(null);
   const query = useQuery({ queryKey: ['customers', filters], queryFn: () => listCustomers(filters), placeholderData: keepPreviousData, retry: false });
 
   useEffect(() => {
@@ -28,8 +30,21 @@ export default function Customers() {
   }, [text]);
 
   const { page = 1, limit = 20 } = query.data?.pagination ?? {};
-  const rows = (query.data?.data ?? []).map((c, index) => ({ id: c._id, serial: ((page - 1) * limit + index + 1).toLocaleString(language === 'bn' ? 'bn-BD' : 'en-GB'), image: c.photo ? <img src={c.photo} alt="" className="h-10 w-10 rounded object-cover" /> : <ImageOff className="text-muted" aria-hidden="true" />, name: <Link className="text-primary-dark underline" to={`/customers/${c._id}`}>{c.name}</Link>, mobile: c.mobile, type: c.type || '-', status: t(c.isActive ? 'cusActive' : 'cusInactive') }));
-  const columns = [['serial', 'serial'], ['image', 'image'], ['name', 'cusName'], ['mobile', 'cusMobile'], ['type', 'cusType'], ['status', 'status']].map(([key, label]) => ({ key, label: t(label) }));
+  const rows = (query.data?.data ?? []).map((c, index) => ({
+    id: c._id,
+    serial: ((page - 1) * limit + index + 1).toLocaleString(language === 'bn' ? 'bn-BD' : 'en-GB'),
+    image: c.photo ? <img src={c.photo} alt="" className="h-10 w-10 rounded object-cover" /> : <ImageOff className="text-muted" aria-hidden="true" />,
+    name: <Link className="text-primary-dark underline" to={`/customers/${c._id}`}>{c.name}</Link>,
+    mobile: c.mobile,
+    type: c.type || '-',
+    status: t(c.isActive ? 'cusActive' : 'cusInactive'),
+    whatsapp: (
+      <button type="button" onClick={() => setMessaging(c)} title={t('cusWhatsApp')} aria-label={`${t('cusWhatsApp')}: ${c.name}`} className="rounded-lg border border-line-strong p-2 hover:bg-tint">
+        <MessageCircle size={18} aria-hidden="true" />
+      </button>
+    ),
+  }));
+  const columns = [['serial', 'serial'], ['image', 'image'], ['name', 'cusName'], ['mobile', 'cusMobile'], ['type', 'cusType'], ['status', 'status'], ['whatsapp', 'cusWhatsApp']].map(([key, label]) => ({ key, label: t(label) }));
 
   return (
     <PageContainer>
@@ -46,6 +61,7 @@ export default function Customers() {
         <Pager page={filters.page} pages={query.data?.pagination.pages} onPage={(page) => setFilters((f) => ({ ...f, page }))} />
       </Card>
       {adding && <CustomerForm onClose={(result) => { setAdding(false); setNotice(result ?? ''); }} />}
+      {messaging && <CustomerWhatsApp customer={messaging} onClose={() => setMessaging(null)} />}
     </PageContainer>
   );
 }

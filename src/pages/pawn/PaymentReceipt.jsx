@@ -53,7 +53,7 @@ export default function PaymentReceipt() {
             <p className="border-y-2 border-black py-2 text-center text-xl font-bold">{t('pawnReceived')}: {m(payment.amount)}</p>
             <table className="w-full border-collapse text-sm">
               <tbody>
-                <Row label={`${t('pawnInterestPaid')} (${payment.split.days} ${t('pawnDays')})`} value={m(payment.split.interestPaid)} />
+                <Row label={`${t('pawnInterestPaid')} (${pawn.interestRule === 'anniversary' ? `${payment.split.months} ${t('pawnMonths')}` : `${payment.split.days} ${t('pawnDays')}`})`} value={m(payment.split.interestPaid)} />
                 <Row label={t('pawnPrincipalPaid')} value={m(payment.split.principalPaid)} />
                 <Row label={t('pawnRemainingPrincipal')} value={m(payment.split.principalAfter)} />
                 <Row label={t('pawnRemainingInterest')} value={m(payment.split.interestDueAfter)} />

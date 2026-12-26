@@ -9,7 +9,7 @@ export default function Modal({ title, onClose, children }) {
     return () => dialog.close();
   }, []);
   return (
-    <dialog ref={ref} aria-label={title} onCancel={(event) => { event.preventDefault(); onClose(); }}
+    <dialog ref={ref} aria-label={title} onCancel={(event) => { event.preventDefault(); event.stopPropagation(); onClose(); }}
       className="m-auto max-h-[90vh] w-[min(32rem,92vw)] overflow-y-auto rounded-xl bg-card p-5 text-ink backdrop:bg-black/50">
       <h2 className="mb-4 text-lg font-semibold">{title}</h2>
       {children}

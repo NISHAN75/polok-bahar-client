@@ -13,7 +13,8 @@ import { listPawns } from '../../services/pawn.service.js';
 import { money } from '../../utils/money.js';
 import { gramsText } from '../../utils/weight.js';
 import { control, Pager, State, Weight } from '../inventory/shared.jsx';
-import { dmy, PAWN_STATUS, pointsToWeight } from './pawnUtils.js';
+import { todayDhaka } from './pawnSchema.js';
+import { daysBetween, daysText, dmy, PAWN_STATUS, pointsToWeight } from './pawnUtils.js';
 
 export default function Pawns() {
   const { t, language } = useLanguage();
@@ -42,12 +43,14 @@ export default function Pawns() {
       customer: p.customer.name,
       mobile: p.customer.mobile,
       date: dmy(p.pawnDate),
+      days: daysText(daysBetween(p.pawnDate, p.settlement?.date ?? todayDhaka()), language), // stops on the settlement date
       weight: <Weight value={{ ...pointsToWeight(points), grams: gramsText(points) }} />,
       loan: money(p.loanAmount, language),
       status: t(PAWN_STATUS[p.status]),
     };
   });
-  const columns = [['sl', 'serial'], ['image', 'image'], ['ticket', 'pawnTicket'], ['serial', 'pawnSerial'], ['customer', 'pawnCustomer'], ['mobile', 'pawnMobile'], ['date', 'pawnDate'], ['weight', 'pawnWeight'], ['loan', 'pawnLoan'], ['status', 'status']]
+  const columns = [['sl', 'serial'], ['image', 'image'], ['ticket', 'pawnTicket'], ['serial', 'pawnSerial'], ['customer', 'pawnCustomer'], ['mobile', 'pawnMobile'], 
+  ['days', 'pawnDuration'],['date', 'pawnDate'], ['weight', 'pawnWeight'], ['loan', 'pawnLoan'], ['status', 'status']]
     .map(([key, label]) => ({ key, label: t(label) }));
 
   return (

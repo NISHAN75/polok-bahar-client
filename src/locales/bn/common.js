@@ -22,4 +22,10 @@ export default {
   noAccess: 'এই পৃষ্ঠায় আপনার অনুমতি নেই',
   role_owner: 'মালিক', role_admin: 'অ্যাডমিন', role_manager: 'ম্যানেজার', role_accountant: 'হিসাবরক্ষক',
   role_sales: 'বিক্রয়কর্মী', role_inventory: 'মজুদকর্মী', role_pawn: 'বন্ধককর্মী',
+  takePhoto: 'ছবি তুলুন',
+  capture: 'ক্যাপচার',
+  retake: 'আবার তুলুন',
+  usePhoto: 'ছবিটি নিন',
+  switchCamera: 'ক্যামেরা বদলান',
+  cameraError: 'ক্যামেরা খোলা যায়নি। ব্রাউজারে ক্যামেরার অনুমতি দিন, অথবা গ্যালারি থেকে ছবি বেছে নিন।',
 };

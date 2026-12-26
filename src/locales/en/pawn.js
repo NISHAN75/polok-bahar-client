@@ -1,4 +1,5 @@
 export default {
+  pawnMonths: 'months', pawnMonthly: 'Monthly interest', pawnMonthPeriod: 'Period', pawnMonthPrincipal: 'Principal', pawnMonthInterest: 'Interest',
   pawnTitle: 'Pawn management', pawnSearch: 'Search by ticket, serial, name or mobile', pawnSerial: 'Serial no.', pawnTicket: 'Ticket no.',
   pawnCustomer: 'Customer', pawnMobile: 'Mobile', pawnDate: 'Pawn date', pawnWeight: 'Gold weight', pawnLoan: 'Loan amount',
   pawnActive: 'Active', pawnSettled: 'Settled', pawnReturned: 'Gold returned',
@@ -35,4 +36,5 @@ export default {
   pawnWaMonthly: 'Month\'s payments', pawnWaMonth: 'Month',
   pawnStatements: 'Monthly statements', pawnStType: 'What to send', pawnStMonthly: 'Month\'s payments', pawnStFull: 'Full history',
   pawnStSend: 'Send on WhatsApp', pawnStPreview: 'See message', pawnStOpened: 'WhatsApp opened this month',
+  pawnDuration: 'Loan duration',
 };

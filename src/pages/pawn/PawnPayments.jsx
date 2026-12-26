@@ -6,6 +6,7 @@ import { useLanguage } from '../../hooks/useLanguage.js';
 import { getLedger } from '../../services/pawn.service.js';
 import { State } from '../inventory/shared.jsx';
 import PawnBalance from './PawnBalance.jsx';
+import PawnPeriods from './PawnPeriods.jsx';
 import PaymentEditModal from './PaymentEditModal.jsx';
 import PaymentForm from './PaymentForm.jsx';
 import PaymentHistory from './PaymentHistory.jsx';
@@ -26,6 +27,7 @@ export default function PawnPayments({ pawnId }) {
         {ledger && (
           <div className="space-y-4">
             <PawnBalance pawn={ledger.pawn} summary={ledger.summary} />
+            <PawnPeriods periods={ledger.periods} />
             {active && user.permissions.includes('pawn:manage') && <PaymentForm pawnId={pawnId} />}
             {!active && <p className="text-sm text-muted">{t('pawnNotActive')}</p>}
             <PaymentHistory pawnId={pawnId} payments={ledger.payments} canEdit={active && user.permissions.includes('pawn:editPayment')} onEdit={setEditing} />

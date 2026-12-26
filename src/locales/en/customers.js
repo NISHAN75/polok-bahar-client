@@ -22,4 +22,6 @@ export default {
   cusBadMobile: 'Enter a valid mobile number',
   cusBadEmail: 'Enter a valid email address',
   cusDuplicate: 'A customer with this mobile number already exists',
+  cusWhatsApp: 'WhatsApp message',
+  cusWaTemplate: 'Message type',
 };

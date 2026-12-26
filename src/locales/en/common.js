@@ -22,4 +22,10 @@ export default {
   noAccess: 'You do not have access to this page',
   role_owner: 'Owner', role_admin: 'Admin', role_manager: 'Manager', role_accountant: 'Accountant',
   role_sales: 'Sales', role_inventory: 'Inventory', role_pawn: 'Pawn',
+  takePhoto: 'Take photo',
+  capture: 'Capture',
+  retake: 'Retake',
+  usePhoto: 'Use photo',
+  switchCamera: 'Switch camera',
+  cameraError: 'Could not open the camera. Allow camera permission in the browser, or choose from the gallery.',
 };

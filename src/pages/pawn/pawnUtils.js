@@ -15,3 +15,8 @@ export function pointsToWeight(points) {
 export const dmy = (date) => date.split('-').reverse().join('/');
 
 export const PAWN_STATUS = { active: 'pawnActive', settled: 'pawnSettled', returned: 'pawnReturned' };
+
+// Whole days from one YYYY-MM-DD date to another: 2026-12-25 -> 2026-12-26 is 1.
+export const daysBetween = (from, to) => Math.max(0, Math.round((Date.parse(to) - Date.parse(from)) / 86400000));
+
+export const daysText = (days, language) => (language === 'bn' ? `${days.toLocaleString('bn-BD')} দিন` : `${days.toLocaleString('en-GB')} ${days === 1 ? 'day' : 'days'}`);

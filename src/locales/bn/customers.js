@@ -22,4 +22,6 @@ export default {
   cusBadMobile: 'সঠিক মোবাইল নম্বর লিখুন',
   cusBadEmail: 'সঠিক ইমেইল লিখুন',
   cusDuplicate: 'এই মোবাইল নম্বরে আগে থেকেই একজন গ্রাহক আছেন',
+  cusWhatsApp: 'হোয়াটসঅ্যাপ মেসেজ',
+  cusWaTemplate: 'মেসেজের ধরন',
 };

@@ -1,4 +1,5 @@
 export default {
+  pawnMonths: 'মাস', pawnMonthly: 'মাসিক সুদ', pawnMonthPeriod: 'সময়কাল', pawnMonthPrincipal: 'আসল', pawnMonthInterest: 'সুদ',
   pawnTitle: 'বন্ধক ব্যবস্থাপনা', pawnSearch: 'টিকেট, সিরিয়াল, নাম বা মোবাইল দিয়ে খুঁজুন', pawnSerial: 'সিরিয়াল নং', pawnTicket: 'টিকেট নং',
   pawnCustomer: 'গ্রাহক', pawnMobile: 'মোবাইল', pawnDate: 'বন্ধকের তারিখ', pawnWeight: 'স্বর্ণের ওজন', pawnLoan: 'ঋণের পরিমাণ',
   pawnActive: 'চলমান', pawnSettled: 'পরিশোধিত', pawnReturned: 'স্বর্ণ ফেরত',
@@ -35,4 +36,5 @@ export default {
   pawnWaMonthly: 'মাসের পেমেন্ট', pawnWaMonth: 'মাস',
   pawnStatements: 'মাসিক হিসাব', pawnStType: 'কী পাঠাবেন', pawnStMonthly: 'মাসের পেমেন্ট', pawnStFull: 'পুরো ইতিহাস',
   pawnStSend: 'হোয়াটসঅ্যাপে পাঠান', pawnStPreview: 'বার্তা দেখুন', pawnStOpened: 'এই মাসে হোয়াটসঅ্যাপ খোলা হয়েছে',
+  pawnDuration: 'লোনের মেয়াদ',
 };
