@@ -3,6 +3,7 @@ import ModulePlaceholder from '../components/common/ModulePlaceholder.jsx';
 import MainLayout from '../layouts/MainLayout.jsx';
 import NotFound from '../pages/NotFound.jsx';
 import Accounting from '../pages/accounting/Accounting.jsx';
+import Expenses from '../pages/accounting/Expenses.jsx';
 import Login from '../pages/auth/Login.jsx';
 import CustomerDetails from '../pages/customers/CustomerDetails.jsx';
 import Customers from '../pages/customers/Customers.jsx';
@@ -67,10 +68,11 @@ export default function AppRoutes() {
         <Route path="/pawn2/:id/edit" element={<ProtectedRoute permission="pawn:editPayment"><PawnEdit /></ProtectedRoute>} />
         <Route path="/pawn2/:id" element={<ProtectedRoute module="pawn"><PawnDetails /></ProtectedRoute>} />
         <Route path="/accounting" element={<ProtectedRoute module="accounting"><Accounting /></ProtectedRoute>} />
+        <Route path="/expenses" element={<ProtectedRoute module="expenses"><Expenses /></ProtectedRoute>} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/inventory" element={<ProtectedRoute module="inventory"><Inventory /></ProtectedRoute>} />
         <Route path="/settings" element={<ProtectedRoute module="settings"><Settings /></ProtectedRoute>} />
-        {navigation.slice(1).filter(({ key }) => !['settings', 'categories', 'goldRate', 'products' , 'inventory', 'sales', 'suppliers', 'purchases', 'customers', 'pawn', 'pawn2', 'accounting'].includes(key)).map(({ key, path, module }) => (
+        {navigation.slice(1).filter(({ key }) => !['settings', 'categories', 'goldRate', 'products' , 'inventory', 'sales', 'suppliers', 'purchases', 'customers', 'pawn', 'pawn2', 'accounting', 'expenses'].includes(key)).map(({ key, path, module }) => (
           <Route key={key} path={path} element={<ProtectedRoute module={module}><ModulePlaceholder titleKey={key} /></ProtectedRoute>} />
         ))}
       </Route>

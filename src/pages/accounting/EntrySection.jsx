@@ -6,7 +6,7 @@ import Input from '../../components/ui/Input.jsx';
 import Table from '../../components/ui/Table.jsx';
 import { useAuth } from '../../hooks/useAuth.js';
 import { useLanguage } from '../../hooks/useLanguage.js';
-import { cancelEntry, createEntry, listEntries } from '../../services/accounting.service.js';
+import { entryApi } from '../../services/accounting.service.js';
 import { money } from '../../utils/money.js';
 import { control, State } from '../inventory/shared.jsx';
 import { todayDhaka } from '../pawn/pawnSchema.js';
@@ -19,7 +19,7 @@ const CATEGORIES = {
 };
 
 // The form and list for one kind of hand-typed entry: income, expense, transfer or opening balance.
-export default function EntrySection({ type, range }) {
+export default function EntrySection({ type, range, source = entryApi, permission = 'accounting:manage' }) {
   const { t, language } = useLanguage();
   const { user } = useAuth();
   const client = useQueryClient();
@@ -27,13 +27,13 @@ export default function EntrySection({ type, range }) {
   const [form, setForm] = useState(empty);
   const [invalid, setInvalid] = useState(false);
   const change = (key) => (event) => setForm((f) => ({ ...f, [key]: event.target.value }));
-  const canManage = user.permissions.includes('accounting:manage');
+  const canManage = user.permissions.includes(permission);
   const hasCategory = type === 'income' || type === 'expense';
 
-  const query = useQuery({ queryKey: ['accounting', 'entries', type, range], queryFn: () => listEntries({ type, from: range.from, to: range.to }), retry: false });
+  const query = useQuery({ queryKey: ['accounting', 'entries', type, range, permission], queryFn: () => source.list({ type, from: range.from, to: range.to }), retry: false });
   const refresh = () => client.invalidateQueries({ queryKey: ['accounting'] });
-  const save = useMutation({ mutationFn: createEntry, onSuccess: () => { setForm(empty); refresh(); } });
-  const cancel = useMutation({ mutationFn: cancelEntry, onSuccess: refresh });
+  const save = useMutation({ mutationFn: source.create, onSuccess: () => { setForm(empty); refresh(); } });
+  const cancel = useMutation({ mutationFn: source.cancel, onSuccess: refresh });
 
   const submit = (event) => {
     event.preventDefault();
