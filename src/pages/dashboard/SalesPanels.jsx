@@ -45,7 +45,7 @@ export function CategorySales({ period, periodLabel }) {
               {rows.map((r, i) => (
                 <li key={i} className="text-sm">
                   <p className="flex flex-wrap justify-between gap-x-3">
-                    <span className="font-medium">{r.category?.[language] ?? '-'}</span>
+                    <span className="font-medium">{r.category?.[language] ?? '-'}{r.metal === 'silver' && ` (${t('metal_silver')})`}</span>
                     <span>{money(r.amount, language)} · {formatNumber(r.pieces, language)} {t('dashPcs')}</span>
                   </p>
                   <div className="mt-1 h-2 rounded bg-tint"><div className="h-2 rounded bg-primary" style={{ width: `${(r.amount / max) * 100}%` }} /></div>

@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import EmptyState from '../../components/common/EmptyState.jsx';
 import Loading from '../../components/common/Loading.jsx';
+import { METALS, PURITIES_OF, usePurityLabel } from '../../components/common/Metal.jsx';
 import PageContainer from '../../components/common/PageContainer.jsx';
 import PageHeader from '../../components/common/PageHeader.jsx';
 import Button from '../../components/ui/Button.jsx';
@@ -26,7 +27,7 @@ export default function Products() {
   const allowed = (action) => user.permissions.includes(`products:${action}`);
   const queryClient = useQueryClient();
   const [text, setText] = useState('');
-  const [filters, setFilters] = useState({ search: '', status: 'all', purity: '', category: '', page: 1 });
+  const [filters, setFilters] = useState({ search: '', status: 'all', metal: '', purity: '', category: '', page: 1 });
   const [dialog, setDialog] = useState(null);
   const [notice, setNotice] = useState('');
   const change = (patch) => setFilters((f) => ({ ...f, ...patch, page: 1 }));
@@ -55,6 +56,7 @@ export default function Products() {
   const link = (label, onClick) => <button type="button" onClick={onClick} disabled={mutation.isPending} className="text-sm font-medium text-primary-dark underline">{t(label)}</button>;
   const pick = (bn, en) => (language === 'bn' ? bn : en);
 
+  const purityLabel = usePurityLabel();
   const columns = ['pSerial', 'image', 'pName', 'pNetWeight', 'pSku', 'purity', 'status', 'actions'].map((key) => ({ key, label: t(key) }));
   const rows = (query.data?.data ?? []).map((p, index) => ({
     id: p._id,
@@ -68,7 +70,7 @@ export default function Products() {
       </span>
     ) : '-',
     pSku: p.sku,
-    purity: p.purity,
+    purity: purityLabel(p.metal, p.purity),
     status: <span className={`rounded-full px-2 py-1 text-xs ${p.isActive ? 'bg-tint' : 'border border-line text-muted'}`}>{t(p.isActive ? 'active' : 'inactive')}</span>,
     actions: (
       <div className="flex gap-3">
@@ -94,9 +96,13 @@ export default function Products() {
             <option value="">{t('pAllCategories')}</option>
             {(categories.data?.data ?? []).map((c) => <option key={c._id} value={c._id}>{pick(c.nameBn, c.nameEn)}</option>)}
           </select>
+          <select value={filters.metal} aria-label={t('metal')} onChange={(e) => change({ metal: e.target.value, purity: '' })} className={control}>
+            <option value="">{t('metalAll')}</option>
+            {METALS.map((m) => <option key={m} value={m}>{t(`metal_${m}`)}</option>)}
+          </select>
           <select value={filters.purity} aria-label={t('purity')} onChange={(e) => change({ purity: e.target.value })} className={control}>
             <option value="">{t('pAllPurities')}</option>
-            {['24K', '22K', '21K', '18K'].map((p) => <option key={p}>{p}</option>)}
+            {PURITIES_OF[filters.metal || 'gold'].map((p) => <option key={p}>{p}</option>)}
           </select>
           <select value={filters.status} aria-label={t('status')} onChange={(e) => change({ status: e.target.value })} className={control}>
             {['all', 'active', 'inactive'].map((value) => <option key={value} value={value}>{t(value)}</option>)}

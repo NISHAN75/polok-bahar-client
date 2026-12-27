@@ -1,5 +1,6 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
+import { usePurityLabel } from '../../components/common/Metal.jsx';
 import Card from '../../components/ui/Card.jsx';
 import Table from '../../components/ui/Table.jsx';
 import { useLanguage } from '../../hooks/useLanguage.js';
@@ -8,6 +9,7 @@ import { formatNumber } from '../../utils/format.js';
 import { control, Pager, State, Weight } from './shared.jsx';
 
 export default function Movements({ filters }) {
+  const purityLabel = usePurityLabel();
   const { t, language } = useLanguage();
   const [own, setOwn] = useState({ type: '', from: '', to: '' });
   const [page, setPage] = useState(1);
@@ -23,7 +25,7 @@ export default function Movements({ filters }) {
   const rows = (query.data?.data ?? []).map((m) => ({
     id: m._id,
     date: date(m.createdAt),
-    name: <span>{m.productName[language]} #{formatNumber(m.serial, language)}<span className="block text-xs text-muted">{m.sku} · {m.purity}</span></span>,
+    name: <span>{m.productName[language]} #{formatNumber(m.serial, language)}<span className="block text-xs text-muted">{m.sku} · {purityLabel(m.metal, m.purity)}</span></span>,
     type: t(`invType_${m.type}`),
     weight: m.type === 'ADJUST' ? <Weight value={m.change} sign={m.change.sign} /> : <Weight value={m.net} />,
     status: `${status(m.fromStatus, 'invNew')} → ${status(m.toStatus, 'invRemoved')}`,

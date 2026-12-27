@@ -28,6 +28,7 @@ export function PurchaseList({ supplierId }) {
           <Card title={t('purCount')}>{summary.count}</Card>
           <Card title={t('purGrand')}>{money(summary.amount, language)}</Card>
           <Card title={t('purWeight')}><Weight value={summary.weight} /></Card>
+          <Card title={t('silverWeight')}><Weight value={summary.silverWeight} /></Card>
         </div>
       )}
       <Card>

@@ -44,8 +44,13 @@ export default function SummaryCards({ data, period, periodLabel }) {
         <section className={grid} aria-label={t('dashInventory')}>
           <Stat label={t('dashPieces')} value={n(inventory.available.pieces)} to="/inventory" />
           <Stat label={t('dashWeight')} value={<div className="text-base"><Weight value={inventory.available} /></div>} />
+          <Stat label={`${t('dashPieces')} (${t('metal_silver')})`} value={n(inventory.silver.available.pieces)} to="/inventory" />
+          <Stat label={t('silverWeight')} value={<div className="text-base"><Weight value={inventory.silver.available} /></div>} />
           {[['stockIn', 'dashIn'], ['stockOut', 'dashOut']].map(([key, label]) => (
             <Stat key={key} label={`${t(label)} (${periodLabel})`} value={n(inventory[key].pieces)} note={<Weight value={inventory[key]} />} />
+          ))}
+          {[['stockIn', 'dashIn'], ['stockOut', 'dashOut']].map(([key, label]) => (
+            <Stat key={`silver-${key}`} label={`${t(label)} ${t('metal_silver')} (${periodLabel})`} value={n(inventory.silver[key].pieces)} note={<Weight value={inventory.silver[key]} />} />
           ))}
         </section>
       )}

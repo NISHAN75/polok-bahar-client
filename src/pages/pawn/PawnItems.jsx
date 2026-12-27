@@ -1,14 +1,15 @@
 import { Plus, Trash2 } from 'lucide-react';
 import { useFieldArray, useWatch } from 'react-hook-form';
 import ImagePicker from '../../components/common/ImagePicker.jsx';
+import { METALS, PURITIES_OF } from '../../components/common/Metal.jsx';
 import Button from '../../components/ui/Button.jsx';
 import Input from '../../components/ui/Input.jsx';
 import { useLanguage } from '../../hooks/useLanguage.js';
 import { formatGrams, gramsText, MAX_POINTS, toPoints } from '../../utils/weight.js';
 import { control as selectClass } from '../inventory/shared.jsx';
-import { newPawnItem, PURITY_OPTIONS } from './pawnSchema.js';
+import { newPawnItem } from './pawnSchema.js';
 
-// One block per gold item: name, weight (vori / ana / roti / point), purity and a photo or sketch.
+// One block per gold or silver item: name, weight (vori / ana / roti / point), purity and a photo or sketch.
 export default function PawnItems({ control, register, errors, setFile, locked = false }) {
   const { t, language } = useLanguage();
   const { fields, append, remove } = useFieldArray({ control, name: 'items' });
@@ -34,13 +35,19 @@ export default function PawnItems({ control, register, errors, setFile, locked =
                 <button type="button" onClick={() => { setFile(rows[i]?.uid, null); remove(i); }} title={t('pawnRemoveItem')} aria-label={t('pawnRemoveItem')} className="rounded p-1 text-danger hover:bg-danger-tint"><Trash2 size={16} /></button>
               )}
             </div>
-            <div className="grid gap-2 sm:grid-cols-2">
+            <div className="grid gap-2 sm:grid-cols-3">
+              <div>
+                <label className="mb-1 block text-sm font-medium">{t('metal')}</label>
+                <select disabled={locked} className={`${selectClass} w-full`} {...register(`items.${i}.metal`)}>
+                  {METALS.map((m) => <option key={m} value={m}>{t(`metal_${m}`)}</option>)}
+                </select>
+              </div>
               <Input label={t('pawnItemName')} maxLength={120} error={e?.name && t(e.name.message)} {...register(`items.${i}.name`)} />
               <div>
                 <label className="mb-1 block text-sm font-medium">{t('pawnPurity')}</label>
                 <select disabled={locked} className={`${selectClass} w-full`} {...register(`items.${i}.purity`)}>
                   <option value="">{t('pawnNoPurity')}</option>
-                  {PURITY_OPTIONS.map((p) => <option key={p}>{p}</option>)}
+                  {PURITIES_OF[rows[i]?.metal ?? 'gold'].map((p) => <option key={p}>{p}</option>)}
                 </select>
               </div>
             </div>

@@ -29,4 +29,5 @@ export default {
   rep_periodLoans: "এই সময়ে দেওয়া ঋণ",
   rep_periodPrincipal: "এই সময়ে আদায় আসল",
   rep_periodInterest: "এই সময়ে আদায় সুদ",
+  rep_metal: 'ধাতু', rep_silverGrams: 'রূপা (গ্রাম)',
 };

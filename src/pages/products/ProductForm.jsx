@@ -1,8 +1,9 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import { z } from 'zod';
+import { METALS, PURITIES_OF } from '../../components/common/Metal.jsx';
 import Button from '../../components/ui/Button.jsx';
 import Input from '../../components/ui/Input.jsx';
 import { useLanguage } from '../../hooks/useLanguage.js';
@@ -21,6 +22,7 @@ const base = z.object({
   nameEn: z.string().trim().max(120, 'tooLong').regex(/[a-z]/i, 'needEn'),
   sku: z.string().trim().regex(/^[A-Za-z0-9_-]{2,40}$/, 'pBadSku'),
   category: z.string().min(1, 'pPickCategory'),
+  metal: z.enum(METALS),
   purity: z.enum(['24K', '22K', '21K', '18K']),
   makingCharge: money, otherCharges: money,
   descriptionBn: long, descriptionEn: long, isActive: z.boolean(),
@@ -29,7 +31,7 @@ const base = z.object({
 const createSchema = base.extend({ items: itemList })
   .refine((v) => noDuplicateBarcodes(v.items), { path: ['items'], message: 'iDupBarcode' });
 
-const blank = { nameBn: '', nameEn: '', sku: '', category: '', purity: '22K', makingCharge: '0', otherCharges: '0', descriptionBn: '', descriptionEn: '', isActive: true };
+const blank = { nameBn: '', nameEn: '', sku: '', category: '', metal: 'gold', purity: '22K', makingCharge: '0', otherCharges: '0', descriptionBn: '', descriptionEn: '', isActive: true };
 
 export default function ProductForm({ product, pending, error, onSave, onCancel }) {
   const { t, language } = useLanguage();
@@ -39,13 +41,15 @@ export default function ProductForm({ product, pending, error, onSave, onCancel 
     ? { ...blank, ...Object.fromEntries(Object.keys(blank).map((key) => [key, product[key] ?? blank[key]])),
       category: product.category._id, makingCharge: String(product.makingCharge), otherCharges: String(product.otherCharges) }
     : { ...blank, items: [{ ...blankItem }] };
-  const { register, handleSubmit, control, formState: { errors } } = useForm({ resolver: zodResolver(product ? base : createSchema), defaultValues: defaults });
+  const { register, handleSubmit, control, setValue, getValues, formState: { errors } } = useForm({ resolver: zodResolver(product ? base : createSchema), defaultValues: defaults });
   const field = (name, label = name) => ({ ...register(name), label: t(label), error: errors[name] && t(errors[name].message) });
+  const metal = useWatch({ control, name: 'metal' });
   const options = [...(categories.data?.data ?? [])];
   if (product && !options.some((c) => c._id === product.category._id)) options.push(product.category);
   const box = 'mt-1 w-full rounded-lg border border-line-strong bg-card px-3 py-2 font-normal';
 
-  const submit = ({ items, ...values }) => onSave({ id: product?._id, values, items: items ? toApiItems(items) : [], ...pictures });
+  // The metal is fixed once the product exists.
+  const submit = ({ items, metal: chosen, ...values }) => onSave({ id: product?._id, values: product ? values : { ...values, metal: chosen }, items: items ? toApiItems(items) : [], ...pictures });
 
   return (
     <form noValidate onSubmit={handleSubmit(submit)} className="space-y-4">
@@ -60,10 +64,16 @@ export default function ProductForm({ product, pending, error, onSave, onCancel 
           </select>
           {errors.category && <span role="alert" className="mt-1 block text-sm text-danger">{t(errors.category.message)}</span>}
         </label>
-        <label className="block text-sm font-medium">{t('purity')}
-          <select {...register('purity')} className={box}>{['24K', '22K', '21K', '18K'].map((p) => <option key={p}>{p}</option>)}</select>
+        <label className="block text-sm font-medium">{t('metal')}
+          {product ? <span className={`${box} block bg-tint`}>{t(`metal_${metal}`)}</span> : (
+            <select className={box} {...register('metal', { onChange: (e) => { if (!PURITIES_OF[e.target.value].includes(getValues('purity'))) setValue('purity', '22K'); } })}>
+              {METALS.map((m) => <option key={m} value={m}>{t(`metal_${m}`)}</option>)}
+            </select>
+          )}
         </label>
-        <div className="hidden md:block" />
+        <label className="block text-sm font-medium">{t('purity')}
+          <select {...register('purity')} className={box}>{PURITIES_OF[metal].map((p) => <option key={p}>{p}</option>)}</select>
+        </label>
         <Input inputMode="decimal" {...field('makingCharge', 'pMaking')} />
         <Input inputMode="decimal" {...field('otherCharges', 'pOther')} />
       </div>

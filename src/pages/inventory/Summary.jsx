@@ -7,9 +7,9 @@ import { getSummary } from '../../services/inventory.service.js';
 import { formatNumber } from '../../utils/format.js';
 import { State, Weight } from './shared.jsx';
 
-export default function Summary() {
+export default function Summary({ metal }) {
   const { t, language } = useLanguage();
-  const query = useQuery({ queryKey: ['inventory', 'summary'], queryFn: getSummary, retry: false });
+  const query = useQuery({ queryKey: ['inventory', 'summary', metal], queryFn: () => getSummary(metal), retry: false });
   const data = query.data;
   const showBreakdown = useSettings()?.inventory.showBreakdown !== false;
   const n = (value) => formatNumber(value, language);

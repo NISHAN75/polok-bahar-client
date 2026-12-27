@@ -1,3 +1,4 @@
+import { usePurityLabel } from '../../components/common/Metal.jsx';
 import { useLanguage } from '../../hooks/useLanguage.js';
 import { money } from '../../utils/money.js';
 import { Weight } from '../inventory/shared.jsx';
@@ -10,6 +11,7 @@ const formatDate = (value, format, language) => {
 
 // Only visible on paper. The figures come from the saved invoice; the heading uses the current shop settings.
 export default function InvoicePrint({ invoice, settings }) {
+  const purityLabel = usePurityLabel();
   const { t, language } = useLanguage();
   const { general, invoice: options, regional, logo } = settings;
   const bn = language === 'bn';
@@ -34,7 +36,7 @@ export default function InvoicePrint({ invoice, settings }) {
         {invoice.items.map((line) => (
           <li key={line.item} className="flex break-inside-avoid justify-between gap-2 py-2">
             <div>
-              <p className="font-semibold">{line.productName[language]} #{line.serial} · {line.purity}</p>
+              <p className="font-semibold">{line.productName[language]} #{line.serial} · {purityLabel(line.metal, line.purity)}</p>
               <Weight value={line.weight} />
             </div>
             <span className="tabular-nums">{money(line.total, language)}</span>

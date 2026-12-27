@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
+import { usePurityLabel } from '../../components/common/Metal.jsx';
 import PageContainer from '../../components/common/PageContainer.jsx';
 import Button from '../../components/ui/Button.jsx';
 import Card from '../../components/ui/Card.jsx';
@@ -12,6 +13,7 @@ import { control, State, Weight } from '../inventory/shared.jsx';
 import { ErrorText, STATUS } from './common.jsx';
 
 export default function PurchaseDetails() {
+  const purityLabel = usePurityLabel();
   const { id } = useParams();
   const { t, language } = useLanguage();
   const { user } = useAuth();
@@ -41,7 +43,7 @@ export default function PurchaseDetails() {
               <ol className="my-4 divide-y divide-line text-sm">
                 {p.items.map((line, i) => (
                   <li key={i} className="grid break-inside-avoid gap-2 py-3 sm:grid-cols-3 print:grid-cols-3">
-                    <div><p className="font-semibold">{i + 1}. {line.productName[language]}</p><p>{line.sku} · {line.category?.[language]} · {line.purity}</p><p className="text-muted">{line.description}</p></div>
+                    <div><p className="font-semibold">{i + 1}. {line.productName[language]}</p><p>{line.sku} · {line.category?.[language]} · {purityLabel(line.metal, line.purity)}</p><p className="text-muted">{line.description}</p></div>
                     <div>
                       <span className="text-muted">{t('purGold')}</span><Weight value={line.weight} />
                       {line.grossPoints !== line.points && <><span className="text-muted">{t('purGross')}</span><Weight value={line.gross} /></>}

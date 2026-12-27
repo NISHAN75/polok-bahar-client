@@ -17,7 +17,7 @@ export default function Activities() {
         {(rows) => (rows.length ? (
           <ul className="divide-y divide-line text-sm">
             {rows.map((row) => {
-              const text = [t(`dashAct_${row.type}`), row.name?.[language], row.ref, row.amount !== undefined && money(row.amount, language)].filter(Boolean).join(' · ');
+              const text = [t(`dashAct_${row.type}`), row.name?.[language], row.metal === 'silver' && t('metal_silver'), row.ref, row.amount !== undefined && money(row.amount, language)].filter(Boolean).join(' · ');
               return (
                 <li key={row.id} className="py-2">
                   {can(MODULE[row.type]) ? <Link className="break-words text-primary-dark underline" to={row.link}>{text}</Link> : <span className="break-words">{text}</span>}

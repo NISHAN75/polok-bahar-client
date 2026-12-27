@@ -27,7 +27,7 @@ export default {
   sr_category: "Category",
   sr_purity: "Purity",
   sr_pieces: "Pieces sold",
-  sr_goldValue: "Gold value",
+  sr_goldValue: "Metal value",
   sr_invoiceNo: "Invoice number",
   sr_customer: "Customer",
   sr_createdAt: "Invoice date",

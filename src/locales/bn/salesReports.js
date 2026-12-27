@@ -27,7 +27,7 @@ export default {
   sr_category: "ক্যাটাগরি",
   sr_purity: "ক্যারেট",
   sr_pieces: "বিক্রিত পিস",
-  sr_goldValue: "সোনার মূল্য",
+  sr_goldValue: "ধাতুর মূল্য",
   sr_invoiceNo: "চালান নম্বর",
   sr_customer: "ক্রেতা",
   sr_createdAt: "চালানের তারিখ",

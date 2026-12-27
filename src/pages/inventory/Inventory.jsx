@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useMemo, useState } from 'react';
 import LowStock from '../../components/common/LowStock.jsx';
+import { MetalTabs, PURITIES_OF } from '../../components/common/Metal.jsx';
 import PageContainer from '../../components/common/PageContainer.jsx';
 import PageHeader from '../../components/common/PageHeader.jsx';
 import { useLanguage } from '../../hooks/useLanguage.js';
@@ -16,8 +17,9 @@ export default function Inventory() {
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('');
   const [purity, setPurity] = useState('');
+  const [metal, setMetal] = useState('gold');
   const categories = useQuery({ queryKey: ['categories', 'filter'], queryFn: () => listCategories({ status: 'all', limit: 50 }) });
-  const filters = useMemo(() => ({ search, category, purity }), [search, category, purity]);
+  const filters = useMemo(() => ({ search, category, metal, purity }), [search, category, metal, purity]);
 
   useEffect(() => {
     const timer = setTimeout(() => setSearch(text), 350);
@@ -28,7 +30,8 @@ export default function Inventory() {
     <PageContainer>
       <PageHeader title={t('inventory')} />
       <LowStock />
-      <Summary />
+      <MetalTabs value={metal} onChange={(next) => { setMetal(next); setPurity(''); }} />
+      <Summary metal={metal} />
       <div className="flex flex-wrap gap-2">
         <input type="search" value={text} onChange={(e) => setText(e.target.value)} placeholder={t('invSearch')} aria-label={t('invSearch')} className={`${control} min-w-0 flex-1`} />
         <select value={category} aria-label={t('pCategory')} onChange={(e) => setCategory(e.target.value)} className={control}>
@@ -37,7 +40,7 @@ export default function Inventory() {
         </select>
         <select value={purity} aria-label={t('purity')} onChange={(e) => setPurity(e.target.value)} className={control}>
           <option value="">{t('pAllPurities')}</option>
-          {['24K', '22K', '21K', '18K'].map((p) => <option key={p}>{p}</option>)}
+          {PURITIES_OF[metal].map((p) => <option key={p}>{p}</option>)}
         </select>
       </div>
       <StockItems filters={filters} />

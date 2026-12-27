@@ -29,4 +29,5 @@ export default {
   rep_periodLoans: "Loans given in these dates",
   rep_periodPrincipal: "Principal received in these dates",
   rep_periodInterest: "Interest received in these dates",
+  rep_metal: 'Metal', rep_silverGrams: 'Silver (grams)',
 };

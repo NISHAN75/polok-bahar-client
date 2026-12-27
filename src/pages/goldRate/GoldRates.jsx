@@ -4,6 +4,7 @@ import { useState } from 'react';
 import CurrentRates from '../../components/common/CurrentRates.jsx';
 import EmptyState from '../../components/common/EmptyState.jsx';
 import Loading from '../../components/common/Loading.jsx';
+import { MetalTabs, PURITIES_OF } from '../../components/common/Metal.jsx';
 import PageContainer from '../../components/common/PageContainer.jsx';
 import PageHeader from '../../components/common/PageHeader.jsx';
 import Button from '../../components/ui/Button.jsx';
@@ -20,7 +21,7 @@ export default function GoldRates() {
   const { t, language } = useLanguage();
   const { user } = useAuth();
   const queryClient = useQueryClient();
-  const [filters, setFilters] = useState({ purity: '', page: 1 });
+  const [filters, setFilters] = useState({ metal: 'gold', purity: '', page: 1 });
   const [adding, setAdding] = useState(false);
   const [saved, setSaved] = useState(false);
   const query = useQuery({ queryKey: ['goldRates', 'history', filters], queryFn: () => goldRateHistory(filters), placeholderData: keepPreviousData, retry: false });
@@ -49,12 +50,13 @@ export default function GoldRates() {
         <Button onClick={() => { mutation.reset(); setSaved(false); setAdding(true); }} className="flex items-center gap-1"><Plus size={16} />{t('rateAdd')}</Button>
       )} />
       {saved && <p role="status" className="rounded-lg bg-tint p-3 text-sm">{t('rateSaved')}</p>}
-      <CurrentRates />
+      <MetalTabs value={filters.metal} onChange={(metal) => setFilters({ metal, purity: '', page: 1 })} />
+      <CurrentRates metal={filters.metal} />
       <Card title={t('rateHistory')}>
-        <select value={filters.purity} aria-label={t('purity')} onChange={(e) => setFilters({ purity: e.target.value, page: 1 })}
+        <select value={filters.purity} aria-label={t('purity')} onChange={(e) => setFilters((f) => ({ ...f, purity: e.target.value, page: 1 }))}
           className="mb-4 rounded-lg border border-line-strong bg-card px-3 py-2 text-sm">
           <option value="">{t('all')}</option>
-          {['24K', '22K', '21K', '18K'].map((p) => <option key={p}>{p}</option>)}
+          {PURITIES_OF[filters.metal].map((p) => <option key={p}>{p}</option>)}
         </select>
         {query.isPending && <Loading />}
         {query.isError && <EmptyState title={t('rateLoadError')} action={<Button variant="secondary" onClick={() => query.refetch()}>{t('retest')}</Button>} />}
@@ -69,7 +71,7 @@ export default function GoldRates() {
       </Card>
       {adding && (
         <Modal title={t('rateAdd')} onClose={() => setAdding(false)}>
-          <GoldRateForm pending={mutation.isPending} failure={mutation.error && (mutation.error.response?.data?.message && language === 'en' ? mutation.error.response.data.message : t('rateFailed'))}
+          <GoldRateForm metal={filters.metal} pending={mutation.isPending} failure={mutation.error && (mutation.error.response?.data?.message && language === 'en' ? mutation.error.response.data.message : t('rateFailed'))}
             onSave={(values) => { if (!mutation.isPending) mutation.mutate(values); }} onCancel={() => setAdding(false)} />
         </Modal>
       )}

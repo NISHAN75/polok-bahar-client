@@ -1,3 +1,4 @@
+import { usePurityLabel } from '../../components/common/Metal.jsx';
 import { useLanguage } from '../../hooks/useLanguage.js';
 import { money, total } from '../../utils/money.js';
 import { Weight } from '../inventory/shared.jsx';
@@ -7,6 +8,7 @@ export const Line = ({ label, value, strong }) => (
 );
 
 export default function Cart({ items, onRemove }) {
+  const purityLabel = usePurityLabel();
   const { t, language } = useLanguage();
   if (!items.length) return <p className="py-6 text-center text-sm text-muted">{t('posCartEmpty')}</p>;
   return (
@@ -15,7 +17,7 @@ export default function Cart({ items, onRemove }) {
         {items.map((item) => (
           <li key={item._id} className="space-y-1 py-3">
             <div className="flex justify-between gap-2">
-              <p className="font-semibold">{item.productName[language]} <span className="font-normal text-muted">{item.sku} #{item.serial} · {item.purity}</span></p>
+              <p className="font-semibold">{item.productName[language]} <span className="font-normal text-muted">{item.sku} #{item.serial} · {purityLabel(item.metal, item.purity)}</span></p>
               {onRemove && <button type="button" className="text-danger underline" onClick={() => onRemove(item._id)}>{t('posRemove')}</button>}
             </div>
             <Weight value={item.net} />

@@ -36,7 +36,7 @@ export default {
   dashAct_cancel: 'Sale cancelled',
   dashAct_stockIn: 'Stock IN',
   dashAct_stockOut: 'Stock OUT',
-  dashAct_rate: 'Gold rate (per bhori)',
+  dashAct_rate: 'Rate (per bhori)',
   dashAct_employee: 'Employee added',
   dashError: 'Could not load this section',
 };

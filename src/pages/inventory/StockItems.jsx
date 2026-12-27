@@ -1,6 +1,7 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { usePurityLabel } from '../../components/common/Metal.jsx';
 import Card from '../../components/ui/Card.jsx';
 import Table from '../../components/ui/Table.jsx';
 import { useAuth } from '../../hooks/useAuth.js';
@@ -11,6 +12,7 @@ import StatusDialog from './StatusDialog.jsx';
 import { control, Pager, State, Weight } from './shared.jsx';
 
 export default function StockItems({ filters }) {
+  const purityLabel = usePurityLabel();
   const { t, language } = useLanguage();
   const { user } = useAuth();
   const [status, setStatus] = useState('in_stock');
@@ -27,7 +29,7 @@ export default function StockItems({ filters }) {
     id: item._id,
     name: <Link to={`/products/${item.productId}`} className="text-primary-dark underline">{item.productName[language]}<span className="block text-xs text-muted">{item.sku}</span></Link>,
     serial: formatNumber(item.serial, language),
-    purity: item.purity,
+    purity: purityLabel(item.metal, item.purity),
     weight: <Weight value={item.net} />,
     barcode: item.barcode || '-',
     status: t(`st_${item.status}`),

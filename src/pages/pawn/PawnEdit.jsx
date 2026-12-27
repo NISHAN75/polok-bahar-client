@@ -23,7 +23,7 @@ const formValues = (pawn) => ({
   interestRate: String(pawn.interestRateBp / 100),
   notes: pawn.notes ?? '',
   items: pawn.items.map((item) => ({
-    ...newPawnItem(), _id: item._id, name: item.name, description: item.description, purity: item.purity, image: item.image,
+    ...newPawnItem(), _id: item._id, name: item.name, description: item.description, metal: item.metal ?? 'gold', purity: item.purity, image: item.image,
     ...Object.fromEntries(Object.entries(pointsToWeight(item.points)).map(([key, value]) => [key, String(value)])),
   })),
 });

@@ -60,6 +60,7 @@ export default function SalesReports({ menu }) {
 
   const text = (row, key, kind) => {
     const value = row[key];
+    if (kind === 'metal') return t(`metal_${value ?? 'gold'}`);
     if (kind === 'name') return value?.[language] || value?.en || t('sr_noCategory');
     if (kind === 'date') return dmy(value);
     if (kind === 'month') return `${value.slice(5)}/${value.slice(0, 4)}`;
@@ -106,6 +107,7 @@ export default function SalesReports({ menu }) {
     ['invoices', formatNumber(sum.invoices, language)],
     ['items', formatNumber(sum.items, language)],
     ['weight', <Weight key="w" value={sum.weight} />],
+    ['silverWeight', <Weight key="s" value={sum.silverWeight} />],
     ['average', money(sum.average, language)],
     ['cancelledCount', formatNumber(sum.cancelled, language)],
   ];

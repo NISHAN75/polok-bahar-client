@@ -33,7 +33,12 @@ export default function Dashboard() {
           <div className="min-w-0"><CategorySales period={period} periodLabel={periodLabel} /></div>
         </div>
       )}
-      {may('goldRate:view') && <CurrentRates />}
+      {may('goldRate:view') && (
+        <>
+          <CurrentRates metal="gold" />
+          <CurrentRates metal="silver" />
+        </>
+      )}
       {may('inventory:view') && (
         <>
           <LowStock />

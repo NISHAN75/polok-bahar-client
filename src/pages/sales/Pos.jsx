@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Link } from 'react-router-dom';
 import { z } from 'zod';
+import { METALS, PURITIES_OF, usePurityLabel } from '../../components/common/Metal.jsx';
 import PageContainer from '../../components/common/PageContainer.jsx';
 import PageHeader from '../../components/common/PageHeader.jsx';
 import Button from '../../components/ui/Button.jsx';
@@ -28,11 +29,12 @@ const schema = z.object({ walkIn: z.boolean(), name: z.string().trim().max(120),
 const empty = { walkIn: true, name: '', phone: '', address: '' };
 
 export default function Pos() {
+  const purityLabel = usePurityLabel();
   const { t, language } = useLanguage();
   const { can } = useAuth();
   const queryClient = useQueryClient();
   const [text, setText] = useState('');
-  const [filters, setFilters] = useState({ search: '', category: '', purity: '', page: 1 });
+  const [filters, setFilters] = useState({ search: '', category: '', metal: '', purity: '', page: 1 });
   const [cart, setCart] = useState([]);
   const [review, setReview] = useState(null); // customer details while the confirm dialog is open
   const [done, setDone] = useState(null);
@@ -123,9 +125,13 @@ export default function Pos() {
               <option value="">{t('posAllCategories')}</option>
               {categories.data?.data.map((c) => <option key={c._id} value={c._id}>{language === 'bn' ? c.nameBn : c.nameEn}</option>)}
             </select>
+            <select className={control} value={filters.metal} onChange={(e) => setFilters((f) => ({ ...f, metal: e.target.value, purity: '', page: 1 }))} aria-label={t('metal')}>
+              <option value="">{t('metalAll')}</option>
+              {METALS.map((m) => <option key={m} value={m}>{t(`metal_${m}`)}</option>)}
+            </select>
             <select className={control} value={filters.purity} onChange={filter('purity')} aria-label={t('posAllPurities')}>
               <option value="">{t('posAllPurities')}</option>
-              {['24K', '22K', '21K', '18K'].map((p) => <option key={p}>{p}</option>)}
+              {PURITIES_OF[filters.metal || 'gold'].map((p) => <option key={p}>{p}</option>)}
             </select>
           </div>
           <State query={stock} empty={!rows.length}>
@@ -137,7 +143,7 @@ export default function Pos() {
                     {item.image ? <img src={item.image} alt="" loading="lazy" className="aspect-[4/3] w-full object-cover" /> : <div className="grid aspect-[4/3] place-items-center bg-tint text-3xl" aria-hidden="true">◇</div>}
                     <div className="flex flex-1 flex-col gap-1 p-3 text-sm">
                       <h3 className="font-semibold">{item.productName[language]}</h3>
-                      <p className="text-muted">{item.sku} #{item.serial} · {item.purity}</p>
+                      <p className="text-muted">{item.sku} #{item.serial} · {purityLabel(item.metal, item.purity)}</p>
                       <Weight value={item.net} />
                       <p className="text-muted">{t('posRate')}: {item.rate ? money(item.rate.ratePerGram, language) : t('posNoRate')}</p>
                       <p className="mt-auto text-lg font-bold text-primary-dark">{money(item.sellingPrice, language)}</p>

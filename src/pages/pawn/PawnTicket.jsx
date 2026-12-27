@@ -1,4 +1,5 @@
 import { ImageOff } from 'lucide-react';
+import { usePurityLabel } from '../../components/common/Metal.jsx';
 import { useLanguage } from '../../hooks/useLanguage.js';
 import { money } from '../../utils/money.js';
 import { gramsText } from '../../utils/weight.js';
@@ -11,8 +12,10 @@ const Line = ({ label, children }) => (
 
 // Printable pawn ticket. Plain black on white so it prints clearly.
 export default function PawnTicket({ pawn }) {
+  const purityLabel = usePurityLabel();
   const { t, language } = useLanguage();
-  const total = pawn.items.reduce((sum, item) => sum + item.points, 0);
+  // Gold and silver weights are never added together.
+  const totals = ['gold', 'silver'].map((metal) => [metal, pawn.items.filter((item) => (item.metal ?? 'gold') === metal).reduce((sum, item) => sum + item.points, 0)]).filter(([, points]) => points);
   const photos = pawn.items.map((item, index) => ({ item, index })).filter(({ item }) => item.image);
   const blank = <span className="inline-block w-48 border-b border-black align-bottom">&nbsp;</span>;
 
@@ -52,13 +55,13 @@ export default function PawnTicket({ pawn }) {
             <tr key={item._id} className="border-b border-black/40 align-top">
               <td className="px-1 py-1">{i + 1}</td>
               <td className="px-1 py-1">{item.name}{item.description && <span className="block text-xs">{item.description}</span>}</td>
-              <td className="px-1 py-1">{item.purity || '-'}</td>
+              <td className="px-1 py-1">{purityLabel(item.metal, item.purity) || '-'}</td>
               <td className="px-1 py-1"><Weight value={{ ...pointsToWeight(item.points), grams: gramsText(item.points) }} /></td>
             </tr>
           ))}
-          {pawn.items.length > 1 && (
-            <tr className="font-semibold"><td colSpan={3} className="px-1 py-1 text-right">{t('pawnTotalWeight')}</td><td className="px-1 py-1"><Weight value={{ ...pointsToWeight(total), grams: gramsText(total) }} /></td></tr>
-          )}
+          {pawn.items.length > 1 && totals.map(([metal, total]) => (
+              <tr key={metal} className="font-semibold"><td colSpan={3} className="px-1 py-1 text-right">{t('pawnTotalWeight')} ({t(`metal_${metal}`)})</td><td className="px-1 py-1"><Weight value={{ ...pointsToWeight(total), grams: gramsText(total) }} /></td></tr>
+          ))}
         </tbody>
       </table>
 

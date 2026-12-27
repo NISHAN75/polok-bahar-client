@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+import { METALS, PURITIES_OF } from '../../components/common/Metal.jsx';
 import PageContainer from '../../components/common/PageContainer.jsx';
 import PageHeader from '../../components/common/PageHeader.jsx';
 import Button from '../../components/ui/Button.jsx';
@@ -14,7 +15,7 @@ import { control, State } from '../inventory/shared.jsx';
 import { ErrorText } from './common.jsx';
 
 const UNITS = ['vori', 'ana', 'roti', 'point'];
-const blank = () => ({ key: crypto.randomUUID(), productId: '', label: '', description: '', purity: '22K', gold: {}, gross: {}, stone: {}, ratePerGram: '', makingCharge: '' });
+const blank = () => ({ key: crypto.randomUUID(), productId: '', label: '', description: '', metal: 'gold', purity: '22K', gold: {}, gross: {}, stone: {}, ratePerGram: '', makingCharge: '' });
 const numbers = (weight) => Object.fromEntries(UNITS.map((u) => [u, Number(weight[u]) || 0]));
 const field = `${control} w-full`;
 
@@ -33,16 +34,21 @@ function WeightInput({ label, value, onChange }) {
 function Line({ line, rates, change, remove }) {
   const { t, language } = useLanguage();
   const [search, setSearch] = useState('');
-  const products = useQuery({ queryKey: ['products', 'pick', search], queryFn: () => listProducts({ search, status: 'active', limit: 50 }) });
-  const rateFor = (purity) => rates.find((r) => r.purity === purity)?.rate?.ratePerGram ?? '';
+  const products = useQuery({ queryKey: ['products', 'pick', line.metal, search], queryFn: () => listProducts({ search, metal: line.metal, status: 'active', limit: 50 }) });
+  const rateFor = (metal, purity) => rates[metal].find((r) => r.purity === purity)?.rate?.ratePerGram ?? '';
   const name = (p) => `${language === 'bn' ? p.nameBn : p.nameEn} (${p.sku})`;
   const list = products.data?.data ?? [];
   const pick = (id) => {
     const p = list.find((x) => x._id === id);
-    change(p ? { productId: id, label: name(p), purity: p.purity, ratePerGram: rateFor(p.purity) } : { productId: '' });
+    change(p ? { productId: id, label: name(p), metal: p.metal ?? 'gold', purity: p.purity, ratePerGram: rateFor(p.metal ?? 'gold', p.purity) } : { productId: '' });
   };
   return (
     <div className="space-y-3">
+      <label className="block text-sm font-medium">{t('metal')}
+        <select className={field} value={line.metal} onChange={(e) => { setSearch(''); change({ metal: e.target.value, productId: '', label: '', purity: '22K', ratePerGram: '' }); }}>
+          {METALS.map((m) => <option key={m} value={m}>{t(`metal_${m}`)}</option>)}
+        </select>
+      </label>
       <div className="grid gap-2 sm:grid-cols-2">
         <input className={field} value={search} maxLength={80} onChange={(e) => setSearch(e.target.value)} placeholder={t('purFind')} aria-label={t('purFind')} />
         <select className={field} value={line.productId} onChange={(e) => pick(e.target.value)} aria-label={t('purProduct')}>
@@ -51,10 +57,11 @@ function Line({ line, rates, change, remove }) {
           {list.map((p) => <option key={p._id} value={p._id}>{name(p)}</option>)}
         </select>
         <input className={field} value={line.description} maxLength={200} onChange={(e) => change({ description: e.target.value })} placeholder={t('purDescription')} aria-label={t('purDescription')} />
-        <select className={field} value={line.purity} onChange={(e) => change({ purity: e.target.value, ratePerGram: rateFor(e.target.value) })} aria-label={t('purPurity')}>
-          {['24K', '22K', '21K', '18K'].map((p) => <option key={p}>{p}</option>)}
+        <select className={field} value={line.purity} onChange={(e) => change({ purity: e.target.value, ratePerGram: rateFor(line.metal, e.target.value) })} aria-label={t('purPurity')}>
+          {PURITIES_OF[line.metal].map((p) => <option key={p}>{p}</option>)}
         </select>
       </div>
+      {products.isSuccess && !list.length && <p role="alert" className="text-sm text-danger">{t('purNoProduct')}</p>}
       <WeightInput label={t('purGold')} value={line.gold} onChange={(gold) => change({ gold })} />
       <WeightInput label={t('purGross')} value={line.gross} onChange={(gross) => change({ gross })} />
       <WeightInput label={t('purStone')} value={line.stone} onChange={(stone) => change({ stone })} />
@@ -71,7 +78,7 @@ function Editor({ draft, rates }) {
   const navigate = useNavigate();
   const client = useQueryClient();
   const [head, setHead] = useState({ supplierId: draft?.supplier ?? '', date: draft?.date ?? new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Dhaka' }), reference: draft?.reference ?? '', notes: draft?.notes ?? '' });
-  const [lines, setLines] = useState(() => draft?.items.map((l) => ({ key: crypto.randomUUID(), productId: l.product, label: `${l.productName[language]} (${l.sku})`, description: l.description, purity: l.purity, gold: l.weight, gross: l.gross, stone: l.stone, ratePerGram: l.ratePerGram, makingCharge: l.makingCharge })) ?? [blank()]);
+  const [lines, setLines] = useState(() => draft?.items.map((l) => ({ key: crypto.randomUUID(), productId: l.product, label: `${l.productName[language]} (${l.sku})`, description: l.description, metal: l.metal ?? 'gold', purity: l.purity, gold: l.weight, gross: l.gross, stone: l.stone, ratePerGram: l.ratePerGram, makingCharge: l.makingCharge })) ?? [blank()]);
   const [invalid, setInvalid] = useState(false);
   const suppliers = useQuery({ queryKey: ['suppliers', 'active'], queryFn: () => listSuppliers({ status: 'active', limit: 100 }) });
   const save = useMutation({ mutationFn: savePurchase, onSuccess: (p) => { client.invalidateQueries({ queryKey: ['purchases'] }); client.removeQueries({ queryKey: ['purchase', p._id] }); navigate(`/purchases/${p._id}`, { state: { saved: true } }); } });
@@ -114,7 +121,7 @@ function Editor({ draft, rates }) {
 export default function PurchaseForm() {
   const { id } = useParams();
   const { t } = useLanguage();
-  const rates = useQuery({ queryKey: ['goldRates', 'current'], queryFn: currentGoldRates });
+  const rates = useQuery({ queryKey: ['goldRates', 'current', 'both'], queryFn: async () => { const [gold, silver] = await Promise.all([currentGoldRates('gold'), currentGoldRates('silver')]); return { gold, silver }; } });
   const draft = useQuery({ queryKey: ['purchase', id], queryFn: () => getPurchase(id), enabled: !!id, refetchOnWindowFocus: false });
   return (
     <PageContainer>

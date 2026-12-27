@@ -13,6 +13,7 @@ const item = z.object({
   uid: z.string(), // local id, links a row to its chosen image file
   name: z.string().trim().min(1, 'pawnNeedItemName').max(120, 'pawnTooLong'),
   description: text(500),
+  metal: z.enum(['gold', 'silver']),
   purity: z.enum(['', ...PURITY_OPTIONS]),
   vori: part(1000), ana: part(15), roti: part(5), point: part(9),
 }).refine((v) => toPoints(v) > 0 && toPoints(v) <= MAX_POINTS, { path: ['vori'], message: 'pawnNeedWeight' });
@@ -25,7 +26,7 @@ export const pawnSchema = z.object({
   items: z.array(item).min(1, 'pawnNeedItem').max(20, 'pawnTooManyItems'),
 });
 
-export const newPawnItem = () => ({ uid: crypto.randomUUID(), name: '', description: '', purity: '22K', vori: '', ana: '', roti: '', point: '' });
+export const newPawnItem = () => ({ uid: crypto.randomUUID(), name: '', description: '', metal: 'gold', purity: '22K', vori: '', ana: '', roti: '', point: '' });
 
 // Today in Bangladesh, as YYYY-MM-DD.
 export const todayDhaka = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dhaka' }).format(new Date());
@@ -37,5 +38,5 @@ export const toApiPawn = (customerId, values) => ({
   loanAmount: values.loanAmount,
   interestRate: values.interestRate,
   notes: values.notes,
-  items: values.items.map(({ _id, name, description, purity, vori, ana, roti, point }) => ({ ...(_id && { _id }), name, description, purity, weight: { vori, ana, roti, point } })),
+  items: values.items.map(({ _id, name, description, metal, purity, vori, ana, roti, point }) => ({ ...(_id && { _id }), name, description, metal, purity, weight: { vori, ana, roti, point } })),
 });

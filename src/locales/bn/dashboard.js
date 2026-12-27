@@ -36,7 +36,7 @@ export default {
   dashAct_cancel: 'বিক্রয় বাতিল',
   dashAct_stockIn: 'স্টক ইন',
   dashAct_stockOut: 'স্টক আউট',
-  dashAct_rate: 'সোনার দর (প্রতি ভরি)',
+  dashAct_rate: 'দর (প্রতি ভরি)',
   dashAct_employee: 'কর্মচারী যোগ হয়েছে',
   dashError: 'এই অংশটি লোড করা যায়নি',
 };

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import EmptyState from '../../components/common/EmptyState.jsx';
 import Loading from '../../components/common/Loading.jsx';
+import { usePurityLabel } from '../../components/common/Metal.jsx';
 import PageContainer from '../../components/common/PageContainer.jsx';
 import PageHeader from '../../components/common/PageHeader.jsx';
 import Button from '../../components/ui/Button.jsx';
@@ -20,6 +21,7 @@ import ItemActions from './ItemActions.jsx';
 import ProductPrice from './ProductPrice.jsx';
 
 export default function ProductDetails() {
+  const purityLabel = usePurityLabel();
   const { id } = useParams();
   const { state } = useLocation();
   const { t, language } = useLanguage();
@@ -39,13 +41,13 @@ export default function ProductDetails() {
   const pick = (bn, en) => (language === 'bn' ? bn : en);
   const image = p.images[picked] ?? p.images[0];
   const rows = [
-    ['pSku', p.sku], ['pCategory', pick(p.category.nameBn, p.category.nameEn)], ['purity', p.purity],
+    ['pSku', p.sku], ['pCategory', pick(p.category.nameBn, p.category.nameEn)], ['purity', purityLabel(p.metal, p.purity)],
     ['pMaking', n(p.makingCharge)], ['pOther', n(p.otherCharges)],
     ['status', t(p.isActive ? 'active' : 'inactive')], ['created', date(p.createdAt)], ['pUpdated', date(p.updatedAt)],
   ];
   const columns = ['iSerial', 'purity', 'u_vori', 'u_ana', 'u_roti', 'u_point', 'iGramsShort', 'pBarcode', 'status', 'pPrice', 'actions'].map((key) => ({ key, label: t(key) }));
   const itemRows = (items.data?.data ?? []).map((item) => ({
-    id: item._id, iSerial: n(item.serial), purity: item.purity,
+    id: item._id, iSerial: n(item.serial), purity: purityLabel(item.metal, item.purity),
     u_vori: n(item.net.vori), u_ana: n(item.net.ana), u_roti: n(item.net.roti), u_point: n(item.net.point),
     iGramsShort: formatGrams(item.net.grams, language), pBarcode: item.barcode || '-', status: t(`st_${item.status}`),
     pPrice: <ProductPrice product={item} />,

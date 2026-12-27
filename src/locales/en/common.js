@@ -1,6 +1,6 @@
 export default {
-  dashboard: 'Dashboard', products: 'Products', categories: 'Categories', inventory: 'Gold Inventory',
-  goldRate: 'Gold Rate', sales: 'Sales / POS', purchases: 'Purchases', customers: 'Customers',
+  dashboard: 'Dashboard', products: 'Products', categories: 'Categories', inventory: 'Inventory',
+  goldRate: 'Gold & Silver Rate', sales: 'Sales / POS', purchases: 'Purchases', customers: 'Customers',
   suppliers: 'Suppliers', pawn: 'Pawn Management', pawn2: 'Pawn Management 2', accounting: 'Accounting', expenses: 'Expenses',
   reports: 'Reports', employees: 'Employees', settings: 'Settings',
   menu: 'Open menu', close: 'Close menu', sample: 'Sample data for layout only',

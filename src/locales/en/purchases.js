@@ -26,7 +26,7 @@ export default {
   purProduct: 'Product',
   purDescription: 'Description',
   purPurity: 'Purity',
-  purGold: 'Gold weight (goes to stock)',
+  purGold: 'Metal weight (goes to stock)',
   purGross: 'Gross weight (optional)',
   purStone: 'Stone weight (not subtracted)',
   purRate: 'Purchase rate per gram',
