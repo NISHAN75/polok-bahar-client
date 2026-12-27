@@ -39,3 +39,8 @@ button:not(:disabled), [role="button"] { cursor: pointer; }
   .print-area, .print-area * { visibility: visible; }
   .print-area { position: absolute; left: 0; top: 0; width: 100%; }
 }
+/* A wide report table must not be cut off on paper. */
+@media print {
+  .print-area .overflow-x-auto { overflow: visible; }
+  .print-area td, .print-area th { white-space: normal; }
+}

@@ -79,7 +79,7 @@ export default function Accounting() {
   );
 }
 
-function Profit({ pl, m, t }) {
+export function Profit({ pl, m, t }) {
   return (
     <Card>
       <Line label={t('accSales')} value={m(pl.sales)} />

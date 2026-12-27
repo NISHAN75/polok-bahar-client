@@ -23,6 +23,7 @@ import Products from '../pages/products/Products.jsx';
 import PurchaseDetails from '../pages/purchases/PurchaseDetails.jsx';
 import PurchaseForm from '../pages/purchases/PurchaseForm.jsx';
 import Purchases from '../pages/purchases/Purchases.jsx';
+import Reports from '../pages/reports/Reports.jsx';
 import InvoiceView from '../pages/sales/InvoiceView.jsx';
 import Pos from '../pages/sales/Pos.jsx';
 import Profile from '../pages/settings/Profile.jsx';
@@ -46,6 +47,7 @@ export default function AppRoutes() {
         <Route path="/products/:id/edit" element={<ProtectedRoute module="products"><ProductFormPage /></ProtectedRoute>} />
         <Route path="/sales" element={<ProtectedRoute module="sales"><Navigate to="/sales/pos" replace /></ProtectedRoute>} />
         <Route path="/sales/pos" element={<ProtectedRoute permission="sales:create"><Pos /></ProtectedRoute>} />
+        <Route path="/sales/reports" element={<Navigate to="/reports" replace />} />
         <Route path="/sales/:id" element={<ProtectedRoute module="sales"><InvoiceView /></ProtectedRoute>} />
         <Route path="/customers" element={<ProtectedRoute module="customers"><Customers /></ProtectedRoute>} />
         <Route path="/customers/:id" element={<ProtectedRoute module="customers"><CustomerDetails /></ProtectedRoute>} />
@@ -69,10 +71,11 @@ export default function AppRoutes() {
         <Route path="/pawn2/:id" element={<ProtectedRoute module="pawn"><PawnDetails /></ProtectedRoute>} />
         <Route path="/accounting" element={<ProtectedRoute module="accounting"><Accounting /></ProtectedRoute>} />
         <Route path="/expenses" element={<ProtectedRoute module="expenses"><Expenses /></ProtectedRoute>} />
+        <Route path="/reports" element={<ProtectedRoute module="reports"><Reports /></ProtectedRoute>} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/inventory" element={<ProtectedRoute module="inventory"><Inventory /></ProtectedRoute>} />
         <Route path="/settings" element={<ProtectedRoute module="settings"><Settings /></ProtectedRoute>} />
-        {navigation.slice(1).filter(({ key }) => !['settings', 'categories', 'goldRate', 'products' , 'inventory', 'sales', 'suppliers', 'purchases', 'customers', 'pawn', 'pawn2', 'accounting', 'expenses'].includes(key)).map(({ key, path, module }) => (
+        {navigation.slice(1).filter(({ key }) => !['settings', 'categories', 'goldRate', 'products' , 'inventory', 'sales', 'suppliers', 'purchases', 'customers', 'pawn', 'pawn2', 'accounting', 'expenses', 'reports'].includes(key)).map(({ key, path, module }) => (
           <Route key={key} path={path} element={<ProtectedRoute module={module}><ModulePlaceholder titleKey={key} /></ProtectedRoute>} />
         ))}
       </Route>
