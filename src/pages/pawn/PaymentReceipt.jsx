@@ -4,6 +4,7 @@ import PageContainer from '../../components/common/PageContainer.jsx';
 import PageHeader from '../../components/common/PageHeader.jsx';
 import Button from '../../components/ui/Button.jsx';
 import { useLanguage } from '../../hooks/useLanguage.js';
+import { useShopName } from '../../hooks/useSettings.js';
 import { getPayment } from '../../services/pawn.service.js';
 import { money } from '../../utils/money.js';
 import { State } from '../inventory/shared.jsx';
@@ -21,6 +22,7 @@ export default function PaymentReceipt() {
   const { base } = usePawnBook();
   const { id, paymentId } = useParams();
   const { t, language } = useLanguage();
+  const shopName = useShopName();
   const query = useQuery({ queryKey: ['pawn-receipt', id, paymentId], queryFn: () => getPayment(id, paymentId), retry: false });
   const { pawn, payment } = query.data ?? {};
   const m = (value) => money(value, language);
@@ -37,7 +39,7 @@ export default function PaymentReceipt() {
         {payment && (
           <div className="print-area mx-auto w-full max-w-xl space-y-4 border border-black bg-white p-6 text-black">
             <header className="border-b-2 border-black pb-2 text-center">
-              <h2 className="text-2xl font-bold">Polok Bahar Jewellers</h2>
+              <h2 className="text-2xl font-bold">{shopName}</h2>
               <p className="text-sm font-semibold uppercase tracking-wide">{t('pawnReceiptTitle')}</p>
             </header>
             <div className="grid grid-cols-2 gap-2">

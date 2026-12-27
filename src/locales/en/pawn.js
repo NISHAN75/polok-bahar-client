@@ -1,7 +1,7 @@
 export default {
   pawnAdjTitle: 'Edit principal / interest rate', pawnAdjReason: 'Reason', pawnAdjHint: 'Applies from today. Interest already charged does not change.', pawnAdjHistory: 'Edit history', pawnAdjBy: 'Changed by', pawnAdjBad: 'Enter valid numbers (up to 2 decimals)', pawnAdjNeedReason: 'Write the reason', pawnAdjNothing: 'Change the principal or the rate first',
   pawnMonths: 'months', pawnMonthly: 'Monthly interest', pawnMonthPeriod: 'Period', pawnMonthPrincipal: 'Principal', pawnMonthInterest: 'Interest',
-  pawnTitle: 'Pawn management', pawnSearch: 'Search by ticket, serial, name or mobile', pawnSerial: 'Serial no.', pawnTicket: 'Ticket no.',
+  pawnTitle: 'Pawn Management', pawnSearch: 'Search by ticket, serial, name or mobile', pawnSerial: 'Serial no.', pawnTicket: 'Ticket no.',
   pawnCustomer: 'Customer', pawnMobile: 'Mobile', pawnDate: 'Pawn date', pawnWeight: 'Weight', pawnLoan: 'Loan amount',
   pawnActive: 'Active', pawnSettled: 'Settled', pawnReturned: 'Items returned',
   pawnNew: 'New pawn', pawnEntryTitle: 'New pawn entry', pawnNeedCustomer: 'Select a customer', pawnNewCustomer: 'Add new customer',

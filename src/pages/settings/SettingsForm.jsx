@@ -13,7 +13,7 @@ import { ErrorText } from '../purchases/common.jsx';
 import { SECTIONS } from './fields.js';
 
 export default function SettingsForm({ section, values, canManage, onDirty }) {
-  const { t } = useLanguage();
+  const { t, followShopDefault } = useLanguage();
   const client = useQueryClient();
   const fields = SECTIONS[section];
   const current = (source) => Object.fromEntries(fields.map(([name]) => [name, source[name]]));
@@ -23,7 +23,8 @@ export default function SettingsForm({ section, values, canManage, onDirty }) {
   });
   const save = useMutation({
     mutationFn: saveSettings,
-    onSuccess: (data) => {
+    onSuccess: (data, { changes }) => {
+      if (changes.defaultLanguage) followShopDefault(changes.defaultLanguage);
       reset(current(data[section]));
       client.setQueryData(['settings'], data);
       client.invalidateQueries({ queryKey: ['appSettings'] });

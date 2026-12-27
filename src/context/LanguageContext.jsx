@@ -49,6 +49,12 @@ export function LanguageProvider({ children }) {
     setChoice(next);
     try { localStorage.setItem('langChoice', next); } catch { /* storage blocked */ }
   };
+  // Drops this browser's own pick so the newly saved shop default takes effect.
+  const followShopDefault = (next) => {
+    setShopDefault(next);
+    setChoice(null);
+    try { localStorage.removeItem('langChoice'); localStorage.removeItem('lang'); } catch { /* storage blocked */ }
+  };
   const t = (key) => dictionaries[language][key] ?? dictionaries.en[key] ?? key;
-  return <LanguageContext.Provider value={{ language, setLanguage, setShopDefault, t }}>{children}</LanguageContext.Provider>;
+  return <LanguageContext.Provider value={{ language, setLanguage, setShopDefault, followShopDefault, t }}>{children}</LanguageContext.Provider>;
 }

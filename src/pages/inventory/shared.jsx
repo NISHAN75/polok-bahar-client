@@ -8,7 +8,7 @@ import { formatGrams } from '../../utils/weight.js';
 
 export const control = 'rounded-lg border border-line-strong bg-card px-3 py-2 text-sm';
 
-// Vori-Ana-Roti-Point first, grams only as a reference.
+// vori-Ana-Roti-Point first, grams only as a reference.
 export function Weight({ value, sign = '' }) {
   const { t, language } = useLanguage();
   const showGrams = useSettings()?.display.showGrams !== false;

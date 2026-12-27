@@ -10,6 +10,7 @@ import Card from '../../components/ui/Card.jsx';
 import Input from '../../components/ui/Input.jsx';
 import Table from '../../components/ui/Table.jsx';
 import { useLanguage } from '../../hooks/useLanguage.js';
+import { useShopName } from '../../hooks/useSettings.js';
 import { getOverview, getSalesReport } from '../../services/salesReport.service.js';
 import { formatNumber } from '../../utils/format.js';
 import { money } from '../../utils/money.js';
@@ -26,6 +27,7 @@ const WEIGHT_PARTS = ['vori', 'ana', 'roti', 'point', 'grams'];
 // Shown inside the Reports page. "menu" is that page's row of report types.
 export default function SalesReports({ menu }) {
   const { t, language } = useLanguage();
+  const shopName = useShopName();
   const [preset, setPreset] = useState('month');
   const [range, setRange] = useState(() => presetRange('month', todayDhaka()));
   const [tab, setTab] = useState('daily');
@@ -134,7 +136,7 @@ export default function SalesReports({ menu }) {
       {failed && <p role="alert" className="text-sm text-danger">{t('sr_error')}</p>}
       {!valid ? <p role="alert" className="text-sm text-danger">{t('accBadRange')}</p> : (
         <div className="print-area space-y-4">
-          <p className="font-semibold">Polok Bahar Jewellers · {t('sr_title')} · {dmy(range.from)} – {dmy(range.to)}</p>
+          <p className="font-semibold">{shopName} · {t('sr_title')} · {dmy(range.from)} – {dmy(range.to)}</p>
           {overview.isError ? <EmptyState title={t('sr_error')} action={retry} /> : !cards ? <Loading /> : (
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {cards.map(([key, value]) => (

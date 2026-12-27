@@ -8,15 +8,16 @@ import Input from '../../components/ui/Input.jsx';
 import Table from '../../components/ui/Table.jsx';
 import { useAuth } from '../../hooks/useAuth.js';
 import { useLanguage } from '../../hooks/useLanguage.js';
+import { useShopName } from '../../hooks/useSettings.js';
 import { getReport as getAccounts } from '../../services/accounting.service.js';
 import { getReport } from '../../services/report.service.js';
 import { money } from '../../utils/money.js';
 import { downloadCsv } from '../../utils/salesReport.js';
 import { Profit } from '../accounting/Accounting.jsx';
 import { State } from '../inventory/shared.jsx';
-import SalesReports from '../salesReports/SalesReports.jsx';
 import { todayDhaka } from '../pawn/pawnSchema.js';
 import { dmy } from '../pawn/pawnUtils.js';
+import SalesReports from '../salesReports/SalesReports.jsx';
 
 const TYPES = [
   ['sales', 'sales:reports'], ['purchases'], ['pawn'], ['stock'], ['expenses'], ['profit', 'accounting:view'],
@@ -25,6 +26,7 @@ const TYPES = [
 export default function Reports() {
   const { t, language } = useLanguage();
   const { user } = useAuth();
+  const shopName = useShopName();
   const types = TYPES.filter(([, permission]) => !permission || user.permissions.includes(permission)).map(([key]) => key);
   const [type, setType] = useState(types[0]);
   const [range, setRange] = useState({ from: `${todayDhaka().slice(0, 7)}-01`, to: todayDhaka() });
@@ -72,7 +74,7 @@ export default function Reports() {
         <State query={profit}>
           {profit.data && (
             <div className="print-area space-y-4">
-              <h2 className="font-semibold">Polok Bahar Jewellers · {t('repType_profit')} · {period}</h2>
+              <h2 className="font-semibold">{shopName} · {t('repType_profit')} · {period}</h2>
               <Profit pl={profit.data.profitAndLoss} m={(value) => money(value, language)} t={t} />
             </div>
           )}
@@ -81,7 +83,7 @@ export default function Reports() {
         <State query={query}>
           {data && (
             <div className="print-area space-y-4">
-              <h2 className="font-semibold">Polok Bahar Jewellers · {t(`repType_${type}`)} · {period}</h2>
+              <h2 className="font-semibold">{shopName} · {t(`repType_${type}`)} · {period}</h2>
               <div className="grid gap-3 sm:grid-cols-3">
                 {data.totals.map((item) => (
                   <Card key={item.key}>

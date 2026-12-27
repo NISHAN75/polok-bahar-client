@@ -21,7 +21,7 @@ export default function PaymentEditModal({ pawnId, payment, onClose }) {
   });
   const save = useMutation({
     mutationFn: (body) => editPayment({ id: pawnId, paymentId: payment._id, ...body }),
-    onSuccess: () => { client.invalidateQueries({ queryKey: ['pawn-ledger', pawnId] }); onClose(); },
+    onSuccess: () => { ['pawn-ledger', 'pawn-quote'].forEach((key) => client.invalidateQueries({ queryKey: [key] })); onClose(); },
   });
 
   const submit = (values) => {

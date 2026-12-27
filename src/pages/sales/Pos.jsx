@@ -24,7 +24,7 @@ const schema = z.object({ walkIn: z.boolean(), name: z.string().trim().max(120),
   .superRefine((v, ctx) => {
     if (v.walkIn) return;
     if (!v.name && !v.phone) ctx.addIssue({ code: 'custom', path: ['name'], message: 'posNeedContact' });
-    if (v.phone && !/^\+?[0-9][0-9 ()-]{5,29}$/.test(v.phone)) ctx.addIssue({ code: 'custom', path: ['phone'], message: 'posBadPhone' });
+    if (v.phone && !/^\+?[0-9০-৯][0-9০-৯ ()-]{5,29}$/.test(v.phone)) ctx.addIssue({ code: 'custom', path: ['phone'], message: 'posBadPhone' });
   });
 const empty = { walkIn: true, name: '', phone: '', address: '' };
 

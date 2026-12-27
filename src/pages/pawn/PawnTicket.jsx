@@ -1,6 +1,7 @@
 import { ImageOff } from 'lucide-react';
 import { usePurityLabel } from '../../components/common/Metal.jsx';
 import { useLanguage } from '../../hooks/useLanguage.js';
+import { useShopName } from '../../hooks/useSettings.js';
 import { money } from '../../utils/money.js';
 import { gramsText } from '../../utils/weight.js';
 import { Weight } from '../inventory/shared.jsx';
@@ -14,6 +15,7 @@ const Line = ({ label, children }) => (
 export default function PawnTicket({ pawn }) {
   const purityLabel = usePurityLabel();
   const { t, language } = useLanguage();
+  const shopName = useShopName();
   // Gold and silver weights are never added together.
   const totals = ['gold', 'silver'].map((metal) => [metal, pawn.items.filter((item) => (item.metal ?? 'gold') === metal).reduce((sum, item) => sum + item.points, 0)]).filter(([, points]) => points);
   const photos = pawn.items.map((item, index) => ({ item, index })).filter(({ item }) => item.image);
@@ -22,7 +24,7 @@ export default function PawnTicket({ pawn }) {
   return (
     <div className="print-area mx-auto w-full max-w-3xl space-y-4 border border-black bg-white p-6 text-black">
       <header className="border-b-2 border-black pb-2 text-center">
-        <h2 className="text-2xl font-bold">Polok Bahar Jewellers</h2>
+        <h2 className="text-2xl font-bold">{shopName}</h2>
         <p className="text-sm font-semibold uppercase tracking-wide">{t('pawnTicketTitle')}</p>
       </header>
 

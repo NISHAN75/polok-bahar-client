@@ -7,6 +7,7 @@ import Button from '../../components/ui/Button.jsx';
 import Card from '../../components/ui/Card.jsx';
 import { useAuth } from '../../hooks/useAuth.js';
 import { useLanguage } from '../../hooks/useLanguage.js';
+import { useShopName } from '../../hooks/useSettings.js';
 import { cancelPurchase, confirmPurchase, getPurchase } from '../../services/purchase.service.js';
 import { money } from '../../utils/money.js';
 import { control, State, Weight } from '../inventory/shared.jsx';
@@ -19,6 +20,7 @@ export default function PurchaseDetails() {
   const { user } = useAuth();
   const client = useQueryClient();
   const saved = useLocation().state?.saved;
+  const shopName = useShopName();
   const [reason, setReason] = useState('');
   const query = useQuery({ queryKey: ['purchase', id], queryFn: () => getPurchase(id), retry: false });
   const done = () => ['purchase', 'purchases', 'inventory', 'products', 'pos'].forEach((key) => client.invalidateQueries({ queryKey: [key] }));
@@ -35,7 +37,7 @@ export default function PurchaseDetails() {
           <>
             <Card className="print:border-0 print:p-0">
               <header className="mb-4 border-b-2 border-accent pb-3 text-center">
-                <h1 className="text-2xl font-bold">Polok Bahar Jewellers</h1>
+                <h1 className="text-2xl font-bold">{shopName}</h1>
                 <p>{t('purInvoice')} · {p.invoiceNo ?? t('purDraft')} · {t(STATUS[p.status])}</p>
               </header>
               <p className="text-sm">{t('purDate')}: {p.date}{p.reference && ` · ${t('purReference')}: ${p.reference}`}</p>

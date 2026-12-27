@@ -10,11 +10,15 @@ import { useUnsavedWarning } from '../../hooks/useUnsavedWarning.js';
 import { getSettings } from '../../services/settings.service.js';
 import { State } from '../inventory/shared.jsx';
 import ApiStatus from './ApiStatus.jsx';
+import { SECTIONS } from './fields.js';
 import SettingsForm from './SettingsForm.jsx';
 import ShopLogo from './ShopLogo.jsx';
 
 const TABS = [['general', 'setGeneral'], ['invoice', 'setInvoice'], ['regional', 'setRegional'], ['weight', 'setWeight'], ['inventory', 'setInventory'], ['notifications', 'setNotifications'], ['security', 'setSecurity'], ['history', 'setHistory']];
 const WEIGHT_RULES = ['setRuleAna', 'setRuleRoti', 'setRulePoint', 'setRuleTotal', 'setRuleGram', 'setRuleStone'];
+// Change history stores raw section and field names; these turn them into translation keys.
+const SECTION_LABELS = { general: 'setGeneral', invoice: 'setInvoice', regional: 'setRegional', display: 'setWeight', inventory: 'setInventory' };
+const FIELD_LABELS = { logo: 'setLogo', ...Object.fromEntries(Object.values(SECTIONS).flat().map(([name, label]) => [name, label])) };
 const link = 'block text-primary-dark underline';
 
 export default function Settings() {
@@ -74,7 +78,7 @@ export default function Settings() {
                         {data.history.map((h, i) => (
                           <li key={i} className="py-2">
                             <b>{h.by}</b> · {new Date(h.at).toLocaleString(language === 'bn' ? 'bn-BD' : 'en-GB', { timeZone: 'Asia/Dhaka' })}
-                            <span className="block break-words text-muted">{h.section}: {h.fields.join(', ')}</span>
+                            <span className="block break-words text-muted">{t(SECTION_LABELS[h.section] ?? h.section)}: {h.fields.map((field) => t(FIELD_LABELS[field] ?? field)).join(', ')}</span>
                           </li>
                         ))}
                       </ul>
