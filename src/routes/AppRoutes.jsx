@@ -8,6 +8,9 @@ import Login from '../pages/auth/Login.jsx';
 import CustomerDetails from '../pages/customers/CustomerDetails.jsx';
 import Customers from '../pages/customers/Customers.jsx';
 import Dashboard from '../pages/dashboard/Dashboard.jsx';
+import EmployeeDetails from '../pages/employees/EmployeeDetails.jsx';
+import EmployeeForm from '../pages/employees/EmployeeForm.jsx';
+import Employees from '../pages/employees/Employees.jsx';
 import GoldRates from '../pages/goldRate/GoldRates.jsx';
 import Inventory from '../pages/inventory/Inventory.jsx';
 import PawnDetails from '../pages/pawn/PawnDetails.jsx';
@@ -72,10 +75,14 @@ export default function AppRoutes() {
         <Route path="/accounting" element={<ProtectedRoute module="accounting"><Accounting /></ProtectedRoute>} />
         <Route path="/expenses" element={<ProtectedRoute module="expenses"><Expenses /></ProtectedRoute>} />
         <Route path="/reports" element={<ProtectedRoute module="reports"><Reports /></ProtectedRoute>} />
+        <Route path="/employees" element={<ProtectedRoute module="employees"><Employees /></ProtectedRoute>} />
+        <Route path="/employees/new" element={<ProtectedRoute permission="employees:create"><EmployeeForm /></ProtectedRoute>} />
+        <Route path="/employees/:id" element={<ProtectedRoute module="employees"><EmployeeDetails /></ProtectedRoute>} />
+        <Route path="/employees/:id/edit" element={<ProtectedRoute permission="employees:edit"><EmployeeForm /></ProtectedRoute>} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/inventory" element={<ProtectedRoute module="inventory"><Inventory /></ProtectedRoute>} />
         <Route path="/settings" element={<ProtectedRoute module="settings"><Settings /></ProtectedRoute>} />
-        {navigation.slice(1).filter(({ key }) => !['settings', 'categories', 'goldRate', 'products' , 'inventory', 'sales', 'suppliers', 'purchases', 'customers', 'pawn', 'pawn2', 'accounting', 'expenses', 'reports'].includes(key)).map(({ key, path, module }) => (
+        {navigation.slice(1).filter(({ key }) => !['settings', 'categories', 'goldRate', 'products' , 'inventory', 'sales', 'suppliers', 'purchases', 'customers', 'pawn', 'pawn2', 'accounting', 'expenses', 'reports', 'employees'].includes(key)).map(({ key, path, module }) => (
           <Route key={key} path={path} element={<ProtectedRoute module={module}><ModulePlaceholder titleKey={key} /></ProtectedRoute>} />
         ))}
       </Route>

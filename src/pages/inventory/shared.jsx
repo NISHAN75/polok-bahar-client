@@ -2,6 +2,7 @@ import EmptyState from '../../components/common/EmptyState.jsx';
 import Loading from '../../components/common/Loading.jsx';
 import Button from '../../components/ui/Button.jsx';
 import { useLanguage } from '../../hooks/useLanguage.js';
+import { useSettings } from '../../hooks/useSettings.js';
 import { formatNumber } from '../../utils/format.js';
 import { formatGrams } from '../../utils/weight.js';
 
@@ -10,11 +11,12 @@ export const control = 'rounded-lg border border-line-strong bg-card px-3 py-2 t
 // Vori-Ana-Roti-Point first, grams only as a reference.
 export function Weight({ value, sign = '' }) {
   const { t, language } = useLanguage();
+  const showGrams = useSettings()?.display.showGrams !== false;
   const text = ['vori', 'ana', 'roti', 'point'].map((unit) => `${formatNumber(value[unit], language)} ${t(`u_${unit}`)}`).join(' ');
   return (
     <span>
       <span className="block">{sign}{text}</span>
-      <span className="block text-xs font-normal text-muted">{formatGrams(value.grams, language)} {t('iGramsShort')}</span>
+      {showGrams && <span className="block text-xs font-normal text-muted">{formatGrams(value.grams, language)} {t('iGramsShort')}</span>}
     </span>
   );
 }

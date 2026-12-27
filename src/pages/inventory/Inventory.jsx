@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useMemo, useState } from 'react';
+import LowStock from '../../components/common/LowStock.jsx';
 import PageContainer from '../../components/common/PageContainer.jsx';
 import PageHeader from '../../components/common/PageHeader.jsx';
 import { useLanguage } from '../../hooks/useLanguage.js';
@@ -26,6 +27,7 @@ export default function Inventory() {
   return (
     <PageContainer>
       <PageHeader title={t('inventory')} />
+      <LowStock />
       <Summary />
       <div className="flex flex-wrap gap-2">
         <input type="search" value={text} onChange={(e) => setText(e.target.value)} placeholder={t('invSearch')} aria-label={t('invSearch')} className={`${control} min-w-0 flex-1`} />

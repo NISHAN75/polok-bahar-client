@@ -1,0 +1,26 @@
+import { useQuery } from '@tanstack/react-query';
+import Loading from '../../components/common/Loading.jsx';
+import Button from '../../components/ui/Button.jsx';
+import Card from '../../components/ui/Card.jsx';
+import { useLanguage } from '../../hooks/useLanguage.js';
+import { getHealth } from '../../services/health.service.js';
+
+export default function ApiStatus() {
+  const { t } = useLanguage();
+  const { data, isError, isFetching, refetch } = useQuery({ queryKey: ['health'], queryFn: getHealth, retry: false });
+  return (
+    <Card title={t('apiTest')}>
+      {isFetching ? <Loading /> : (
+        <div role="status" className="mb-3 text-sm">
+          {isError ? <p className="text-danger">{t('apiDown')}</p> : (
+            <>
+              <p>{t('apiUp')}</p>
+              <p>{t(data?.database === 'connected' ? 'dbUp' : 'dbDown')}</p>
+            </>
+          )}
+        </div>
+      )}
+      <Button variant="secondary" disabled={isFetching} onClick={() => refetch()}>{t('retest')}</Button>
+    </Card>
+  );
+}

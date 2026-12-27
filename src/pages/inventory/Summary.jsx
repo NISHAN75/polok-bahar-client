@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import Card from '../../components/ui/Card.jsx';
 import Table from '../../components/ui/Table.jsx';
 import { useLanguage } from '../../hooks/useLanguage.js';
+import { useSettings } from '../../hooks/useSettings.js';
 import { getSummary } from '../../services/inventory.service.js';
 import { formatNumber } from '../../utils/format.js';
 import { State, Weight } from './shared.jsx';
@@ -10,6 +11,7 @@ export default function Summary() {
   const { t, language } = useLanguage();
   const query = useQuery({ queryKey: ['inventory', 'summary'], queryFn: getSummary, retry: false });
   const data = query.data;
+  const showBreakdown = useSettings()?.inventory.showBreakdown !== false;
   const n = (value) => formatNumber(value, language);
   const pieces = (row) => `${n(row.pieces)} ${t('invPieceUnit')}`;
   const columns = (first) => [{ key: 'name', label: t(first) }, { key: 'count', label: t('invPieceCount') }, { key: 'weight', label: t('invWeightCol') }];
@@ -29,7 +31,7 @@ export default function Summary() {
           {data.adjustment.pieces > 0 && (
             <div className="rounded-lg bg-tint p-3 text-sm">{t('invAdjust')}: <Weight value={data.adjustment} sign={data.adjustment.sign} /></div>
           )}
-          <div className="grid gap-4 lg:grid-cols-2">
+          {showBreakdown && <div className="grid gap-4 lg:grid-cols-2">
             <Card title={t('invByPurity')}>
               <Table columns={columns('purity')} rows={data.purities.map((p) => row(p.purity, p.purity, p))} />
             </Card>
@@ -38,7 +40,7 @@ export default function Summary() {
                 ? <Table columns={columns('pCategory')} rows={data.categories.map((c) => row(c._id, language === 'bn' ? c.nameBn : c.nameEn, c))} />
                 : <p className="text-sm text-muted">{t('invEmpty')}</p>}
             </Card>
-          </div>
+          </div>}
         </div>
       )}
     </State>
