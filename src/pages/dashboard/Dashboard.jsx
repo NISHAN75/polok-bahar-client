@@ -1,41 +1,46 @@
-import { ChartColumn } from 'lucide-react';
+import { useState } from 'react';
 import CurrentRates from '../../components/common/CurrentRates.jsx';
-import EmptyState from '../../components/common/EmptyState.jsx';
+import LowStock from '../../components/common/LowStock.jsx';
 import PageContainer from '../../components/common/PageContainer.jsx';
 import PageHeader from '../../components/common/PageHeader.jsx';
-import Card from '../../components/ui/Card.jsx';
-import Table from '../../components/ui/Table.jsx';
 import { useAuth } from '../../hooks/useAuth.js';
 import { useLanguage } from '../../hooks/useLanguage.js';
-import { formatNumber } from '../../utils/format.js';
+import Activities from './Activities.jsx';
+import InventoryPanel from './InventoryPanel.jsx';
+import { CategorySales, SalesTrend } from './SalesPanels.jsx';
+import { Panel, Toggle, usePanel } from './shared.jsx';
+import SummaryCards from './SummaryCards.jsx';
 
-// Placeholder figures until these modules exist. Gold rates are live.
-const stats = [['todaySales', 250000], ['stock', 120], ['activePawn', 18], ['due', 85000]];
+const PERIODS = [['today', 'dashToday'], ['week', 'dash7d'], ['days30', 'dash30d'], ['month', 'dashMonth'], ['lastMonth', 'dashLastMonth'], ['year', 'dashYear']];
 
+// What is shown follows the user's permissions; the server enforces the same rules on the data.
 export default function Dashboard() {
-  const { t, language } = useLanguage();
-  const { can } = useAuth();
-  const n = (value) => formatNumber(value, language);
-  const columns = ['invoice', 'item', 'amount'].map((key) => ({ key, label: t(key) }));
-  const rows = [
-    { id: 1, invoice: 'PB-0002', item: t('necklace'), amount: n(185000) },
-    { id: 2, invoice: 'PB-0001', item: t('ring'), amount: n(65000) },
-  ];
+  const { t } = useLanguage();
+  const { user } = useAuth();
+  const [period, setPeriod] = useState('today');
+  const may = (permission) => user.permissions.includes(permission);
+  const overview = usePanel('overview', { period });
+  const periodLabel = t(PERIODS.find(([key]) => key === period)[1]);
+
   return (
     <PageContainer>
-      <PageHeader title={t('dashboard')} subtitle={t('sample')} />
-      {can('goldRate') && <CurrentRates />}
-      <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
-        {stats.map(([key, value]) => (
-          <Card key={key}><p className="text-sm text-muted">{t(key)}</p><p className="mt-1 text-2xl font-bold">{n(value)}</p></Card>
-        ))}
-      </div>
-      <div className="grid gap-4 lg:grid-cols-2">
-        {['salesChart', 'stockChart'].map((key) => (
-          <Card key={key} title={t(key)}><div className="rounded-lg border border-dashed border-line-strong"><EmptyState icon={ChartColumn} title={t('chartSoon')} /></div></Card>
-        ))}
-      </div>
-      <Card title={t('recent')}><Table columns={columns} rows={rows} /></Card>
+      <PageHeader title={t('dashboard')} />
+      <Toggle label={t('dashFilter')} value={period} onChange={setPeriod} options={PERIODS} />
+      <Panel query={overview}>{(data) => <SummaryCards data={data} period={period} periodLabel={periodLabel} />}</Panel>
+      {may('sales:reports') && (
+        <div className="grid gap-4 xl:grid-cols-2">
+          <div className="min-w-0"><SalesTrend /></div>
+          <div className="min-w-0"><CategorySales period={period} periodLabel={periodLabel} /></div>
+        </div>
+      )}
+      {may('goldRate:view') && <CurrentRates />}
+      {may('inventory:view') && (
+        <>
+          <LowStock />
+          <InventoryPanel />
+        </>
+      )}
+      <Activities />
     </PageContainer>
   );
 }

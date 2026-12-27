@@ -3,6 +3,7 @@ import bnAccounting from '../locales/bn/accounting.js';
 import bnCategories from '../locales/bn/categories.js';
 import bn from '../locales/bn/common.js';
 import bnCustomers from '../locales/bn/customers.js';
+import bnDashboard from '../locales/bn/dashboard.js';
 import bnEmployees from '../locales/bn/employees.js';
 import bnGoldRates from '../locales/bn/goldRates.js';
 import bnInventory from '../locales/bn/inventory.js';
@@ -17,6 +18,7 @@ import enAccounting from '../locales/en/accounting.js';
 import enCategories from '../locales/en/categories.js';
 import en from '../locales/en/common.js';
 import enCustomers from '../locales/en/customers.js';
+import enDashboard from '../locales/en/dashboard.js';
 import enEmployees from '../locales/en/employees.js';
 import enGoldRates from '../locales/en/goldRates.js';
 import enInventory from '../locales/en/inventory.js';
@@ -28,7 +30,7 @@ import enSales from '../locales/en/sales.js';
 import enSalesReports from '../locales/en/salesReports.js';
 import enSettings from '../locales/en/settings.js';
 
-const dictionaries = { en: { ...en, ...enCategories, ...enGoldRates, ...enProducts, ...enInventory, ...enSales, ...enPurchases, ...enCustomers, ...enPawn, ...enReports, ...enSalesReports, ...enAccounting, ...enEmployees, ...enSettings }, bn: { ...bn, ...bnCategories, ...bnGoldRates, ...bnProducts, ...bnInventory, ...bnSales, ...bnPurchases, ...bnCustomers, ...bnPawn, ...bnReports, ...bnSalesReports, ...bnAccounting, ...bnEmployees, ...bnSettings } };
+const dictionaries = { en: { ...en, ...enCategories, ...enGoldRates, ...enProducts, ...enInventory, ...enSales, ...enPurchases, ...enCustomers, ...enPawn, ...enReports, ...enSalesReports, ...enAccounting, ...enEmployees, ...enSettings, ...enDashboard }, bn: { ...bn, ...bnCategories, ...bnGoldRates, ...bnProducts, ...bnInventory, ...bnSales, ...bnPurchases, ...bnCustomers, ...bnPawn, ...bnReports, ...bnSalesReports, ...bnAccounting, ...bnEmployees, ...bnSettings, ...bnDashboard } };
 export const LanguageContext = createContext(null);
 
 // Only a language the person picked is remembered. An older saved "bn" counts as a pick ("en" was saved automatically).

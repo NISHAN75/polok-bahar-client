@@ -31,7 +31,13 @@ export default function CurrentRates() {
             <div key={purity} className="border-l-2 border-accent pl-3">
               <dt className="text-sm text-on-dark-muted">{purity}</dt>
               <dd className="text-xl font-bold sm:text-2xl">{rate ? n(rate.ratePerBhori) : t('notSet')}</dd>
-              {rate && <dd className="text-xs text-on-dark-muted">{t('ratePerGram')}: {n(rate.ratePerGram)}</dd>}
+              {rate && (
+                <dd className="text-xs text-on-dark-muted">
+                  <p>{t('ratePerGram')}: {n(rate.ratePerGram)}</p>
+                  <p>{t('effectiveDate')}: {new Date(rate.effectiveDate).toLocaleDateString(language === 'bn' ? 'bn-BD' : 'en-GB', { timeZone: 'Asia/Dhaka' })}</p>
+                  <p>{t('enteredAt')}: {new Date(rate.createdAt).toLocaleString(language === 'bn' ? 'bn-BD' : 'en-GB', { timeZone: 'Asia/Dhaka' })}{rate.createdBy?.name && ` · ${rate.createdBy.name}`}</p>
+                </dd>
+              )}
               {canUpdate && (
                 <dd className="mt-2">
                   <button type="button" onClick={() => { mutation.reset(); setEditing(purity); }} aria-label={`${t('rateUpdate')} ${purity}`}
