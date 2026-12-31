@@ -1,6 +1,6 @@
 {
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://<apnar-server>.onrender.com/api/:path*" },
+    { "source": "/api/:path*", "destination": "https://polok-bahar-server.onrender.com/api/:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
