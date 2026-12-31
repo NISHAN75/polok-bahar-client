@@ -29,7 +29,7 @@ export default {
   purGold: 'ধাতুর ওজন (স্টকে যাবে)',
   purGross: 'মোট ওজন (ঐচ্ছিক)',
   purStone: 'পাথরের ওজন (বাদ যাবে না)',
-  purRate: 'প্রতি গ্রাম ক্রয় দর',
+  purRate: 'প্রতি ভরি ক্রয় দর',
   purMaking: 'মজুরি',
   purTotal: 'আইটেমের মোট',
   purGrand: 'সর্বমোট',

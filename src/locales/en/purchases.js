@@ -29,7 +29,7 @@ export default {
   purGold: 'Metal weight (goes to stock)',
   purGross: 'Gross weight (optional)',
   purStone: 'Stone weight (not subtracted)',
-  purRate: 'Purchase rate per gram',
+  purRate: 'Purchase rate per bhori',
   purMaking: 'Making charge',
   purTotal: 'Item total',
   purGrand: 'Grand total',

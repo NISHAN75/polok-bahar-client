@@ -10,12 +10,13 @@ import { useLanguage } from '../../hooks/useLanguage.js';
 import { currentGoldRates } from '../../services/goldRate.service.js';
 import { listProducts } from '../../services/product.service.js';
 import { getPurchase, listSuppliers, savePurchase } from '../../services/purchase.service.js';
+import { bhoriFromGram } from '../../utils/goldRate.js';
 import { toPoints } from '../../utils/weight.js';
 import { control, State } from '../inventory/shared.jsx';
 import { ErrorText } from './common.jsx';
 
 const UNITS = ['vori', 'ana', 'roti', 'point'];
-const blank = () => ({ key: crypto.randomUUID(), productId: '', label: '', description: '', metal: 'gold', purity: '22K', gold: {}, gross: {}, stone: {}, ratePerGram: '', makingCharge: '' });
+const blank = () => ({ key: crypto.randomUUID(), productId: '', label: '', description: '', metal: 'gold', purity: '22K', gold: {}, gross: {}, stone: {}, ratePerBhori: '', makingCharge: '' });
 const numbers = (weight) => Object.fromEntries(UNITS.map((u) => [u, Number(weight[u]) || 0]));
 const field = `${control} w-full`;
 
@@ -35,17 +36,17 @@ function Line({ line, rates, change, remove }) {
   const { t, language } = useLanguage();
   const [search, setSearch] = useState('');
   const products = useQuery({ queryKey: ['products', 'pick', line.metal, search], queryFn: () => listProducts({ search, metal: line.metal, status: 'active', limit: 50 }) });
-  const rateFor = (metal, purity) => rates[metal].find((r) => r.purity === purity)?.rate?.ratePerGram ?? '';
+  const rateFor = (metal, purity) => rates[metal].find((r) => r.purity === purity)?.rate?.ratePerBhori ?? '';
   const name = (p) => `${language === 'bn' ? p.nameBn : p.nameEn} (${p.sku})`;
   const list = products.data?.data ?? [];
   const pick = (id) => {
     const p = list.find((x) => x._id === id);
-    change(p ? { productId: id, label: name(p), metal: p.metal ?? 'gold', purity: p.purity, ratePerGram: rateFor(p.metal ?? 'gold', p.purity) } : { productId: '' });
+    change(p ? { productId: id, label: name(p), metal: p.metal ?? 'gold', purity: p.purity, ratePerBhori: rateFor(p.metal ?? 'gold', p.purity) } : { productId: '' });
   };
   return (
     <div className="space-y-3">
       <label className="block text-sm font-medium">{t('metal')}
-        <select className={field} value={line.metal} onChange={(e) => { setSearch(''); change({ metal: e.target.value, productId: '', label: '', purity: '22K', ratePerGram: '' }); }}>
+        <select className={field} value={line.metal} onChange={(e) => { setSearch(''); change({ metal: e.target.value, productId: '', label: '', purity: '22K', ratePerBhori: '' }); }}>
           {METALS.map((m) => <option key={m} value={m}>{t(`metal_${m}`)}</option>)}
         </select>
       </label>
@@ -57,7 +58,7 @@ function Line({ line, rates, change, remove }) {
           {list.map((p) => <option key={p._id} value={p._id}>{name(p)}</option>)}
         </select>
         <input className={field} value={line.description} maxLength={200} onChange={(e) => change({ description: e.target.value })} placeholder={t('purDescription')} aria-label={t('purDescription')} />
-        <select className={field} value={line.purity} onChange={(e) => change({ purity: e.target.value, ratePerGram: rateFor(line.metal, e.target.value) })} aria-label={t('purPurity')}>
+        <select className={field} value={line.purity} onChange={(e) => change({ purity: e.target.value, ratePerBhori: rateFor(line.metal, e.target.value) })} aria-label={t('purPurity')}>
           {PURITIES_OF[line.metal].map((p) => <option key={p}>{p}</option>)}
         </select>
       </div>
@@ -66,7 +67,7 @@ function Line({ line, rates, change, remove }) {
       <WeightInput label={t('purGross')} value={line.gross} onChange={(gross) => change({ gross })} />
       <WeightInput label={t('purStone')} value={line.stone} onChange={(stone) => change({ stone })} />
       <div className="grid gap-2 sm:grid-cols-2">
-        {[['ratePerGram', 'purRate'], ['makingCharge', 'purMaking']].map(([key, label]) => <label key={key} className="text-sm">{t(label)}<input className={field} type="number" min="0" step="0.01" value={line[key]} onChange={(e) => change({ [key]: e.target.value })} /></label>)}
+        {[['ratePerBhori', 'purRate'], ['makingCharge', 'purMaking']].map(([key, label]) => <label key={key} className="text-sm">{t(label)}<input className={field} type="number" min="0" step="0.01" value={line[key]} onChange={(e) => change({ [key]: e.target.value })} /></label>)}
       </div>
       {remove && <button type="button" className="text-sm text-danger underline" onClick={remove}>{t('posRemove')}</button>}
     </div>
@@ -78,17 +79,17 @@ function Editor({ draft, rates }) {
   const navigate = useNavigate();
   const client = useQueryClient();
   const [head, setHead] = useState({ supplierId: draft?.supplier ?? '', date: draft?.date ?? new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Dhaka' }), reference: draft?.reference ?? '', notes: draft?.notes ?? '' });
-  const [lines, setLines] = useState(() => draft?.items.map((l) => ({ key: crypto.randomUUID(), productId: l.product, label: `${l.productName[language]} (${l.sku})`, description: l.description, metal: l.metal ?? 'gold', purity: l.purity, gold: l.weight, gross: l.gross, stone: l.stone, ratePerGram: l.ratePerGram, makingCharge: l.makingCharge })) ?? [blank()]);
+  const [lines, setLines] = useState(() => draft?.items.map((l) => ({ key: crypto.randomUUID(), productId: l.product, label: `${l.productName[language]} (${l.sku})`, description: l.description, metal: l.metal ?? 'gold', purity: l.purity, gold: l.weight, gross: l.gross, stone: l.stone, ratePerBhori: l.ratePerBhori ?? bhoriFromGram(l.ratePerBhori), makingCharge: l.makingCharge })) ?? [blank()]);
   const [invalid, setInvalid] = useState(false);
   const suppliers = useQuery({ queryKey: ['suppliers', 'active'], queryFn: () => listSuppliers({ status: 'active', limit: 100 }) });
   const save = useMutation({ mutationFn: savePurchase, onSuccess: (p) => { client.invalidateQueries({ queryKey: ['purchases'] }); client.removeQueries({ queryKey: ['purchase', p._id] }); navigate(`/purchases/${p._id}`, { state: { saved: true } }); } });
   const set = (key) => (e) => setHead((h) => ({ ...h, [key]: e.target.value }));
   const submit = (e) => {
     e.preventDefault();
-    const bad = !head.supplierId || !head.date || lines.some((l) => !l.productId || !toPoints(l.gold) || !(Number(l.ratePerGram) > 0));
+    const bad = !head.supplierId || !head.date || lines.some((l) => !l.productId || !toPoints(l.gold) || !(Number(l.ratePerBhori) > 0));
     setInvalid(bad);
     if (bad) return;
-    save.mutate({ id: draft?._id, ...head, items: lines.map((l) => ({ productId: l.productId, description: l.description, purity: l.purity, gold: numbers(l.gold), stone: numbers(l.stone), ...(toPoints(l.gross) && { gross: numbers(l.gross) }), ratePerGram: Number(l.ratePerGram), makingCharge: Number(l.makingCharge) || 0 })) });
+    save.mutate({ id: draft?._id, ...head, items: lines.map((l) => ({ productId: l.productId, description: l.description, purity: l.purity, gold: numbers(l.gold), stone: numbers(l.stone), ...(toPoints(l.gross) && { gross: numbers(l.gross) }), ratePerBhori: Number(l.ratePerBhori), makingCharge: Number(l.makingCharge) || 0 })) });
   };
   return (
     <form className="space-y-4" onSubmit={submit}>

@@ -15,6 +15,7 @@ import { useAuth } from '../../hooks/useAuth.js';
 import { useLanguage } from '../../hooks/useLanguage.js';
 import { createGoldRate, goldRateHistory } from '../../services/goldRate.service.js';
 import { formatNumber } from '../../utils/format.js';
+import { unitRate } from '../../utils/goldRate.js';
 import GoldRateForm from './GoldRateForm.jsx';
 
 export default function GoldRates() {
@@ -32,14 +33,16 @@ export default function GoldRates() {
   const locale = language === 'bn' ? 'bn-BD' : 'en-GB';
   const pages = query.data?.pagination.pages;
   const n = (value) => formatNumber(value, language);
-  const columns = ['effectiveDate', 'purity', 'ratePerGram', 'ratePerBhori', 'enteredBy', 'enteredAt'].map((key) => ({ key, label: t(key) }));
+  const columns = ['effectiveDate', 'purity', 'ratePerBhori', 'perAna', 'perRoti', 'perPoint', 'enteredBy', 'enteredAt'].map((key) => ({ key, label: t(key) }));
   const rows = (query.data?.data ?? []).map((r) => ({
     id: r._id,
     effectiveDate: <>{new Date(r.effectiveDate).toLocaleDateString(locale, { timeZone: 'UTC' })}
       {r.effectiveDate > query.data.today && <span className="ml-2 rounded-full bg-tint px-2 py-1 text-xs">{t('scheduled')}</span>}</>,
     purity: r.purity,
-    ratePerGram: n(r.ratePerGram),
     ratePerBhori: n(r.ratePerBhori),
+    perAna: n(unitRate(r.ratePerBhori, 16)),
+    perRoti: n(unitRate(r.ratePerBhori, 96)),
+    perPoint: n(unitRate(r.ratePerBhori, 960)),
     enteredBy: r.createdBy?.name ?? '-',
     enteredAt: new Date(r.createdAt).toLocaleString(locale, { timeZone: 'Asia/Dhaka' }),
   }));

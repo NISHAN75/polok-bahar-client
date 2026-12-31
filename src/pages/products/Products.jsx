@@ -18,12 +18,15 @@ import { deleteProduct, listProducts, setProductStatus } from '../../services/pr
 import { formatNumber } from '../../utils/format.js';
 import { formatGrams } from '../../utils/weight.js';
 
+import { useProductBook } from './useProductBook.js';
+
 const actions = { status: setProductStatus, remove: deleteProduct };
 const control = 'rounded-lg border border-line-strong bg-card px-3 py-2 text-sm';
 
 export default function Products() {
   const { t, language } = useLanguage();
   const { user } = useAuth();
+  const { book, base } = useProductBook();
   const allowed = (action) => user.permissions.includes(`products:${action}`);
   const queryClient = useQueryClient();
   const [text, setText] = useState('');
@@ -37,7 +40,7 @@ export default function Products() {
     return () => clearTimeout(timer);
   }, [text]);
 
-  const query = useQuery({ queryKey: ['products', 'list', filters], queryFn: () => listProducts(filters), placeholderData: keepPreviousData, retry: false });
+  const query = useQuery({ queryKey: ['products', 'list', book, filters], queryFn: () => listProducts({ ...filters, book }), placeholderData: keepPreviousData, retry: false });
   const categories = useQuery({ queryKey: ['categories', 'filter'], queryFn: () => listCategories({ status: 'all', limit: 50 }) });
   const pages = query.data?.pagination.pages;
   useEffect(() => { if (pages && filters.page > pages) setFilters((f) => ({ ...f, page: pages })); }, [pages, filters.page]);
@@ -74,8 +77,8 @@ export default function Products() {
     status: <span className={`rounded-full px-2 py-1 text-xs ${p.isActive ? 'bg-tint' : 'border border-line text-muted'}`}>{t(p.isActive ? 'active' : 'inactive')}</span>,
     actions: (
       <div className="flex gap-3">
-        <Link to={`/products/${p._id}`} className="text-sm font-medium text-primary-dark underline">{t('pView')}</Link>
-        {allowed('update') && <Link to={`/products/${p._id}/edit`} className="text-sm font-medium text-primary-dark underline">{t('edit')}</Link>}
+        <Link to={`${base}/${p._id}`} className="text-sm font-medium text-primary-dark underline">{t('pView')}</Link>
+        {allowed('update') && <Link to={`${base}/${p._id}/edit`} className="text-sm font-medium text-primary-dark underline">{t('edit')}</Link>}
         {allowed('update') && link(p.isActive ? 'deactivate' : 'activate', () => (p.isActive ? open({ type: 'status', product: p }) : run('status', { id: p._id, isActive: true })))}
         {allowed('delete') && link('remove', () => open({ type: 'remove', product: p }))}
       </div>
@@ -84,8 +87,8 @@ export default function Products() {
 
   return (
     <PageContainer>
-      <PageHeader title={t('pTitle')} actions={allowed('create') && (
-        <Link to="/products/new"><Button className="flex items-center gap-1"><Plus size={16} />{t('pAdd')}</Button></Link>
+      <PageHeader title={t(book === 2 ? 'products2' : 'pTitle')} actions={allowed('create') && (
+        <Link to={`${base}/new`}><Button className="flex items-center gap-1"><Plus size={16} />{t('pAdd')}</Button></Link>
       )} />
       {notice && <p role="status" className="rounded-lg bg-tint p-3 text-sm">{t(notice)}</p>}
       {!dialog && error && <p role="alert" className="text-sm text-danger">{t(error)}</p>}

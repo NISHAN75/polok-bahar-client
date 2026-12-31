@@ -19,10 +19,12 @@ import { formatGrams } from '../../utils/weight.js';
 import AddItems from './AddItems.jsx';
 import ItemActions from './ItemActions.jsx';
 import ProductPrice from './ProductPrice.jsx';
+import { productBase, useProductBook } from './useProductBook.js';
 
 export default function ProductDetails() {
   const purityLabel = usePurityLabel();
   const { id } = useParams();
+  const { book, base } = useProductBook();
   const { state } = useLocation();
   const { t, language } = useLanguage();
   const { user } = useAuth();
@@ -31,7 +33,7 @@ export default function ProductDetails() {
   const [notice, setNotice] = useState(state?.notice ?? '');
   const query = useQuery({ queryKey: ['products', id], queryFn: () => getProduct(id), retry: false });
   const items = useQuery({ queryKey: ['products', id, 'items'], queryFn: () => listProductItems(id, { limit: 100 }), enabled: !!id });
-  const back = <Link to="/products"><Button variant="secondary">{t('pBack')}</Button></Link>;
+  const back = <Link to={productBase(query.data?.book ?? book)}><Button variant="secondary">{t('pBack')}</Button></Link>;
   if (query.isPending) return <Loading />;
   if (query.isError) return <EmptyState title={t(query.error.response?.status === 404 ? 'pNotFound' : 'pLoadError')} action={back} />;
 
@@ -57,7 +59,7 @@ export default function ProductDetails() {
   return (
     <PageContainer>
       <PageHeader title={pick(p.nameBn, p.nameEn)} subtitle={pick(p.nameEn, p.nameBn)} actions={
-        <div className="flex gap-2">{back}{user.permissions.includes('products:update') && <Link to={`/products/${p._id}/edit`}><Button>{t('edit')}</Button></Link>}</div>} />
+        <div className="flex gap-2">{back}{user.permissions.includes('products:update') && <Link to={`${base}/${p._id}/edit`}><Button>{t('edit')}</Button></Link>}</div>} />
       {notice && <p role="status" className="rounded-lg bg-tint p-3 text-sm">{t(notice)}</p>}
       <div className="grid gap-4 lg:grid-cols-2">
         <Card title={t('pImages')}>

@@ -9,6 +9,7 @@ import { useAuth } from '../../hooks/useAuth.js';
 import { useLanguage } from '../../hooks/useLanguage.js';
 import { useShopName } from '../../hooks/useSettings.js';
 import { cancelPurchase, confirmPurchase, getPurchase } from '../../services/purchase.service.js';
+import { bhoriFromGram } from '../../utils/goldRate.js';
 import { money } from '../../utils/money.js';
 import { control, State, Weight } from '../inventory/shared.jsx';
 import { ErrorText, STATUS } from './common.jsx';
@@ -51,7 +52,7 @@ export default function PurchaseDetails() {
                       {line.grossPoints !== line.points && <><span className="text-muted">{t('purGross')}</span><Weight value={line.gross} /></>}
                       {line.stonePoints > 0 && <><span className="text-muted">{t('purStone')}</span><Weight value={line.stone} /></>}
                     </div>
-                    <div className="sm:text-right print:text-right"><p>{t('purRate')}: {money(line.ratePerGram, language)}</p><p>{t('purMaking')}: {money(line.makingCharge, language)}</p><p className="font-semibold">{t('purTotal')}: {money(line.total, language)}</p></div>
+                    <div className="sm:text-right print:text-right"><p>{t('purRate')}: {money(line.ratePerBhori ?? bhoriFromGram(line.ratePerGram), language)}</p><p>{t('purMaking')}: {money(line.makingCharge, language)}</p><p className="font-semibold">{t('purTotal')}: {money(line.total, language)}</p></div>
                   </li>
                 ))}
               </ol>

@@ -145,7 +145,7 @@ export default function Pos() {
                       <h3 className="font-semibold">{item.productName[language]}</h3>
                       <p className="text-muted">{item.sku} #{item.serial} · {purityLabel(item.metal, item.purity)}</p>
                       <Weight value={item.net} />
-                      <p className="text-muted">{t('posRate')}: {item.rate ? money(item.rate.ratePerGram, language) : t('posNoRate')}</p>
+                      <p className="text-muted">{t('posRate')}: {item.rate ? money(item.rate.ratePerBhori, language) : t('posNoRate')}</p>
                       <p className="mt-auto text-lg font-bold text-primary-dark">{money(item.sellingPrice, language)}</p>
                       <Button disabled={added || item.sellingPrice == null} onClick={() => add(item)}>{t(added ? 'posAdded' : 'posAdd')}</Button>
                     </div>

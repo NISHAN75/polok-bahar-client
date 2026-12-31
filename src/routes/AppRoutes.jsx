@@ -48,6 +48,10 @@ export default function AppRoutes() {
         <Route path="/products/new" element={<ProtectedRoute module="products"><ProductFormPage /></ProtectedRoute>} />
         <Route path="/products/:id" element={<ProtectedRoute module="products"><ProductDetails /></ProtectedRoute>} />
         <Route path="/products/:id/edit" element={<ProtectedRoute module="products"><ProductFormPage /></ProtectedRoute>} />
+        <Route path="/products2" element={<ProtectedRoute module="products"><Products /></ProtectedRoute>} />
+        <Route path="/products2/new" element={<ProtectedRoute module="products"><ProductFormPage /></ProtectedRoute>} />
+        <Route path="/products2/:id" element={<ProtectedRoute module="products"><ProductDetails /></ProtectedRoute>} />
+        <Route path="/products2/:id/edit" element={<ProtectedRoute module="products"><ProductFormPage /></ProtectedRoute>} />
         <Route path="/sales" element={<ProtectedRoute module="sales"><Navigate to="/sales/pos" replace /></ProtectedRoute>} />
         <Route path="/sales/pos" element={<ProtectedRoute permission="sales:create"><Pos /></ProtectedRoute>} />
         <Route path="/sales/reports" element={<Navigate to="/reports" replace />} />
@@ -82,7 +86,7 @@ export default function AppRoutes() {
         <Route path="/profile" element={<Profile />} />
         <Route path="/inventory" element={<ProtectedRoute module="inventory"><Inventory /></ProtectedRoute>} />
         <Route path="/settings" element={<ProtectedRoute module="settings"><Settings /></ProtectedRoute>} />
-        {navigation.slice(1).filter(({ key }) => !['settings', 'categories', 'goldRate', 'products' , 'inventory', 'sales', 'suppliers', 'purchases', 'customers', 'pawn', 'pawn2', 'accounting', 'expenses', 'reports', 'employees'].includes(key)).map(({ key, path, module }) => (
+        {navigation.slice(1).filter(({ key }) => !['settings', 'categories', 'goldRate', 'products', 'products2', 'inventory', 'sales', 'suppliers', 'purchases', 'customers', 'pawn', 'pawn2', 'accounting', 'expenses', 'reports', 'employees'].includes(key)).map(({ key, path, module }) => (
           <Route key={key} path={path} element={<ProtectedRoute module={module}><ModulePlaceholder titleKey={key} /></ProtectedRoute>} />
         ))}
       </Route>

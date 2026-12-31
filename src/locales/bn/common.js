@@ -1,5 +1,5 @@
 export default {
-  dashboard: 'ড্যাশবোর্ড', products: 'পণ্য', categories: 'ক্যাটাগরি', inventory: 'মজুদ',
+  dashboard: 'ড্যাশবোর্ড', products: 'পণ্য', products2: 'পণ্য ২', categories: 'ক্যাটাগরি', inventory: 'মজুদ',
   goldRate: 'সোনা ও রূপার দর', sales: 'বিক্রয় / পিওএস', purchases: 'ক্রয়', customers: 'ক্রেতা',
   suppliers: 'সরবরাহকারী', pawn: 'বন্ধক ব্যবস্থাপনা', pawn2: 'বন্ধক ব্যবস্থাপনা ২', accounting: 'হিসাবরক্ষণ', expenses: 'খরচ',
   reports: 'রিপোর্ট', employees: 'কর্মচারী', settings: 'সেটিংস',

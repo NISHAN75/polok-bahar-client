@@ -6,6 +6,7 @@ import GoldRateForm from '../../pages/goldRate/GoldRateForm.jsx';
 import { createGoldRate, currentGoldRates } from '../../services/goldRate.service.js';
 import { formatNumber } from '../../utils/format.js';
 import Modal from '../ui/Modal.jsx';
+import BhoriBreakdown from './BhoriBreakdown.jsx';
 
 export default function CurrentRates({ metal = 'gold' }) {
   const { t, language } = useLanguage();
@@ -33,7 +34,7 @@ export default function CurrentRates({ metal = 'gold' }) {
               <dd className="text-xl font-bold sm:text-2xl">{rate ? n(rate.ratePerBhori) : t('notSet')}</dd>
               {rate && (
                 <dd className="text-xs text-on-dark-muted">
-                  <p>{t('ratePerGram')}: {n(rate.ratePerGram)}</p>
+                  <BhoriBreakdown rate={rate.ratePerBhori} className="my-1 max-w-48" />
                   <p>{t('effectiveDate')}: {new Date(rate.effectiveDate).toLocaleDateString(language === 'bn' ? 'bn-BD' : 'en-GB', { timeZone: 'Asia/Dhaka' })}</p>
                   <p>{t('enteredAt')}: {new Date(rate.createdAt).toLocaleString(language === 'bn' ? 'bn-BD' : 'en-GB', { timeZone: 'Asia/Dhaka' })}{rate.createdBy?.name && ` · ${rate.createdBy.name}`}</p>
                 </dd>

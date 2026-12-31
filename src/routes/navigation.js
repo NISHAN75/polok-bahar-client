@@ -3,6 +3,7 @@ import { BookOpen, Boxes, ChartColumn, Gem, HandCoins, LayoutDashboard, PackageP
 const item = (key, path, icon) => ({ key, path, icon, module: key });
 export const navigation = [
   item('dashboard', '/', LayoutDashboard), item('products', '/products', Gem),
+  { ...item('products2', '/products2', Gem), module: 'products' },
   item('categories', '/categories', Tags), item('inventory', '/inventory', Boxes),
   item('goldRate', '/gold-rate', TrendingUp), { ...item('sales', '/sales', ShoppingCart), permission: 'sales:create' },
   item('purchases', '/purchases', PackagePlus), item('customers', '/customers', Users),

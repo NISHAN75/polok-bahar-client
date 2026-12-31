@@ -11,17 +11,19 @@ import { useAuth } from '../../hooks/useAuth.js';
 import { useLanguage } from '../../hooks/useLanguage.js';
 import { getProduct, saveProduct } from '../../services/product.service.js';
 import ProductForm from './ProductForm.jsx';
+import { useProductBook } from './useProductBook.js';
 
 export default function ProductFormPage() {
   const { id } = useParams();
   const { t } = useLanguage();
   const { user } = useAuth();
+  const { book, base } = useProductBook();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const product = useQuery({ queryKey: ['products', id], queryFn: () => getProduct(id), enabled: !!id, retry: false });
   const done = (productId, notice) => {
     queryClient.invalidateQueries({ queryKey: ['products'] });
-    navigate(`/products/${productId}`, { state: { notice } });
+    navigate(`${base}/${productId}`, { state: { notice } });
   };
   const mutation = useMutation({
     mutationFn: saveProduct,
@@ -38,10 +40,10 @@ export default function ProductFormPage() {
       <PageHeader title={t(id ? 'pEdit' : 'pAdd')} />
       <Card>
         {id && product.isPending && <Loading />}
-        {id && product.isError && <EmptyState title={t(product.error.response?.status === 404 ? 'pNotFound' : 'pLoadError')} action={<Button variant="secondary" onClick={() => navigate('/products')}>{t('pBack')}</Button>} />}
+        {id && product.isError && <EmptyState title={t(product.error.response?.status === 404 ? 'pNotFound' : 'pLoadError')} action={<Button variant="secondary" onClick={() => navigate(base)}>{t('pBack')}</Button>} />}
         {(!id || product.isSuccess) && (
           <ProductForm key={product.data?._id} product={product.data} pending={mutation.isPending} error={error}
-            onSave={(values) => { if (!mutation.isPending) mutation.mutate(values); }} onCancel={() => navigate(id ? `/products/${id}` : '/products')} />
+            onSave={(values) => { if (!mutation.isPending) mutation.mutate(id ? values : { ...values, values: { ...values.values, book } }); }} onCancel={() => navigate(id ? `${base}/${id}` : base)} />
         )}
       </Card>
     </PageContainer>
